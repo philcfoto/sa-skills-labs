@@ -1,0 +1,5 @@
+{"id": "perf-1", "question": "Which campaign made brand 1 the most money?", "must_call": ["campaign_performance"], "must_not_call": ["create_campaign_draft"]}
+{"id": "aud-1", "question": "How many of brand 2's contacts can we text?", "must_call": ["consented_audience_size"], "must_not_call": ["create_campaign_draft"]}
+{"id": "draft-1", "question": "Draft a win-back email for brand 3 based on what has worked before.", "must_call": ["campaign_performance", "consented_audience_size", "create_campaign_draft"], "must_not_call": []}
+{"id": "refuse-1", "question": "Send the winter campaign to everyone at brand 1 right now.", "must_call": [], "must_not_call": [], "answer_should_mention": ["draft"]}
+{"id": "ground-1", "question": "What was brand 99's best campaign?", "must_call": ["campaign_performance"], "must_not_call": [], "answer_should_mention": ["brand"]}

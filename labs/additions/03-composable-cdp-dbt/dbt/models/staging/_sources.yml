@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: esp_raw
+    description: Raw ESP tables landed by the ELT tool (used on Snowflake/BigQuery targets)
+    schema: esp_raw
+    tables:
+      - name: brands
+      - name: contacts
+      - name: consents
+      - name: campaigns
+      - name: sends
+      - name: events
+        loaded_at_field: event_at
+        freshness:
+          warn_after: {count: 24, period: hour}
+      - name: orders

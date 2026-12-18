@@ -1,31 +1,31 @@
 # 17 · Recommended additions: products, languages and skills to add
 
-These are the gaps most often seen in 2026 martech/CX Solutions Architect job specs that aren't on the CV yet. Each one is **already exercised by a lab in this repo**, so you learn it in context rather than in isolation. Q&As here are top-5 starters; expand any you adopt to a full 10.
+These are the gaps most often seen in 2026 martech/CX Solutions Architect job specs that aren't on the CV yet. Each one is **exercised by a runnable lab in [`labs/additions`](../labs/additions)**, so you learn it in context rather than in isolation. Q&As here are top-5 starters; expand any you adopt to a full 10.
 
 | # | Skill / product | Why it matters for an SA | Where it's practised | Effort |
 |---|---|---|---|---|
-| 1 | **TypeScript** | Most SDKs, Next.js and MCP servers are TS-first; reading types speeds integration work | SA demo kit, MCP remote port | Low (you know JS) |
-| 2 | **GraphQL** | Shopify, Contentful, AEM, Optimizely Graph, Attentive, Commerce APIs | Headless CMS + commerce labs | Low |
-| 3 | **Snowflake** | The warehouse behind many composable CDPs, zero-copy (Data 360), Attentive data-warehouse integrations | Composable CDP lab (alt. to BigQuery) | Medium |
-| 4 | **BigQuery** (beyond SQL) | GA4 export, sGTM, Ads Data Hub, BigQuery ML | Analytics + ML labs | Low |
-| 5 | **dbt** | Modelling standard for warehouse-native marketing data; semantic layer | Composable CDP lab | Medium |
-| 6 | **Docker** | Every local lab (WordPress, Magento, n8n, GrowthBook) and deployable demo | Throughout | Low |
-| 7 | **Terraform** (IaC) | Credible cloud architecture; repeatable demos | Multicloud webhook lab | Medium |
-| 8 | **Kafka / event streaming** | Real-time CDP/event architectures; Confluent common in enterprise | Optional extension of the webhook lab | Medium |
-| 9 | **OpenTelemetry** | Vendor-neutral observability standard | Checkout reliability lab | Low |
-| 10 | **Playwright** | Synthetic journeys and testing (modern RapidSpike-style scripting) | Commerce + observability labs | Low |
-| 11 | **Consent Management Platforms** (OneTrust, Didomi, Usercentrics, Cookiebot) + **IAB TCF 2.2 / GPP** | Privacy is in every martech architecture | Data layer & consent demo | Low |
-| 12 | **Data clean rooms** (Snowflake/AWS Clean Rooms, Ads Data Hub, LiveRamp, InfoSum) | Retail media and privacy-safe collaboration | Write-up + diagram | Low |
-| 13 | **Retail media networks** (Criteo, Amazon Ads, Citrus/Epsilon, Rokt) | High-growth commerce media category; ties to Rokt/mParticle | Write-up | Low |
-| 14 | **Customer identity (CIAM)**: Auth0/Okta, Entra External ID, OAuth/OIDC | Identity is the backbone of personalisation and MCP auth | Remote MCP server with OAuth | Medium |
-| 15 | **Stripe / payments APIs** | Checkout, subscriptions, agentic payments; superb docs for labs | Commerce lab extension | Low |
-| 16 | **Vercel / Netlify / Cloudflare Workers** | Edge rendering, edge experimentation, hosting demos | SA demo kit | Low |
-| 17 | **Contentsquare** | Experience analytics leader (owns Heap, Hotjar) | Analytics write-up | Low |
-| 18 | **Census/Fivetran, RudderStack** | Composable CDP alternatives you'll be compared with | Composable CDP README | Low |
-| 19 | **Claude (Anthropic) platform**: API, Claude Code, Agent SDK, Skills | Increasingly the agentic AI default; MCP originated at Anthropic | MCP + agent labs | Low |
-| 20 | **Google Gemini / Vertex AI Agent Builder; Amazon Bedrock AgentCore** | Cloud-hosted agent platforms that customers already have | LLM bake-off, multicloud lab | Medium |
-| 21 | **Architecture diagramming as code** (Mermaid, C4 model, Structurizr) | Every demo README needs clear diagrams | All READMEs | Low |
-| 22 | **AWS Solutions Architect – Associate** or **Google Professional Cloud Architect** cert | Frequent filter in SA job specs | Cloud labs | Medium-High |
+| 1 | **TypeScript** | Most SDKs, Next.js and MCP servers are TS-first; reading types speeds integration work | [Lab 01](../labs/additions/01-typescript-mcp-server) | Low (you know JS) |
+| 2 | **GraphQL** | Shopify, Contentful, AEM, Optimizely Graph, Attentive, Commerce APIs | [Lab 02](../labs/additions/02-graphql-commerce) | Low |
+| 3 | **Snowflake** | The warehouse behind many composable CDPs, zero-copy (Data 360), Attentive data-warehouse integrations | [Lab 03](../labs/additions/03-composable-cdp-dbt) (`snowflake/`) | Medium |
+| 4 | **BigQuery** (beyond SQL) | GA4 export, sGTM, Ads Data Hub, BigQuery ML | [Lab 03](../labs/additions/03-composable-cdp-dbt) (`bigquery/`) | Low |
+| 5 | **dbt** | Modelling standard for warehouse-native marketing data; semantic layer | [Lab 03](../labs/additions/03-composable-cdp-dbt) (`dbt/`) | Medium |
+| 6 | **Docker** | Every local lab (WordPress, Magento, n8n, GrowthBook) and deployable demo | [Lab 04](../labs/additions/04-docker-terraform-webhooks) + compose stacks in 05, 06 | Low |
+| 7 | **Terraform** (IaC) | Credible cloud architecture; repeatable demos | [Lab 04](../labs/additions/04-docker-terraform-webhooks) (`terraform/`) | Medium |
+| 8 | **Kafka / event streaming** | Real-time CDP/event architectures; Confluent common in enterprise | [Lab 05](../labs/additions/05-kafka-event-streaming) | Medium |
+| 9 | **OpenTelemetry** | Vendor-neutral observability standard | [Lab 06](../labs/additions/06-otel-playwright-checkout) | Low |
+| 10 | **Playwright** | Synthetic journeys and testing (modern RapidSpike-style scripting) | [Lab 06](../labs/additions/06-otel-playwright-checkout/synthetic) | Low |
+| 11 | **Consent Management Platforms** (OneTrust, Didomi, Usercentrics, Cookiebot) + **IAB TCF 2.2 / GPP** | Privacy is in every martech architecture | [Lab 07](../labs/additions/07-consent-tcf-gpp) + datalayer-consent-demo | Low |
+| 12 | **Data clean rooms** (Snowflake/AWS Clean Rooms, Ads Data Hub, LiveRamp, InfoSum) | Retail media and privacy-safe collaboration | [Lab 08](../labs/additions/08-clean-room-retail-media) | Low |
+| 13 | **Retail media networks** (Criteo, Amazon Ads, Citrus/Epsilon, Rokt) | High-growth commerce media category; ties to Rokt/mParticle | [Lab 08](../labs/additions/08-clean-room-retail-media) (iROAS) | Low |
+| 14 | **Customer identity (CIAM)**: Auth0/Okta, Entra External ID, OAuth/OIDC | Identity is the backbone of personalisation and MCP auth | [Lab 09](../labs/additions/09-ciam-oauth-pkce) | Medium |
+| 15 | **Stripe / payments APIs** | Checkout, subscriptions, agentic payments; superb docs for labs | [Lab 10](../labs/additions/10-stripe-payments) | Low |
+| 16 | **Vercel / Netlify / Cloudflare Workers** | Edge rendering, edge experimentation, hosting demos | [Lab 11](../labs/additions/11-edge-experimentation) | Low |
+| 17 | **Contentsquare** | Experience analytics leader (owns Heap, Hotjar) | [Write-up](../labs/additions/14-writeups/contentsquare-experience-analytics.md) | Low |
+| 18 | **Census/Fivetran, RudderStack** | Composable CDP alternatives you'll be compared with | [Lab 03](../labs/additions/03-composable-cdp-dbt) + [write-up](../labs/additions/14-writeups/composable-ingestion-fivetran-rudderstack.md) | Low |
+| 19 | **Claude (Anthropic) platform**: API, Claude Code, Agent SDK, Skills | Increasingly the agentic AI default; MCP originated at Anthropic | [Lab 12](../labs/additions/12-claude-agent-skills) | Low |
+| 20 | **Google Gemini / Vertex AI Agent Builder; Amazon Bedrock AgentCore** | Cloud-hosted agent platforms that customers already have | [Lab 12](../labs/additions/12-claude-agent-skills) + [write-up](../labs/additions/14-writeups/cloud-agent-platforms.md) | Medium |
+| 21 | **Architecture diagramming as code** (Mermaid, C4 model, Structurizr) | Every demo README needs clear diagrams | [Lab 13](../labs/additions/13-architecture-as-code) | Low |
+| 22 | **AWS Solutions Architect – Associate** or **Google Professional Cloud Architect** cert | Frequent filter in SA job specs | [8-week plan](../labs/additions/14-writeups/cloud-cert-study-plan.md) | Medium-High |
 
 ---
 

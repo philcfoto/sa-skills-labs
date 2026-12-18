@@ -1,0 +1,2 @@
+jsonschema>=4.22
+confluent-kafka>=2.5   # only needed for kafka_client.py against a real broker

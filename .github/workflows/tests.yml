@@ -54,3 +54,69 @@ jobs:
         with:
           node-version: "22"
       - run: npm test
+
+  additions-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r labs/additions/requirements.txt
+      - name: dbt build (DuckDB target)
+        working-directory: labs/additions/03-composable-cdp-dbt/dbt
+        env:
+          DBT_PROFILES_DIR: .
+        run: dbt build
+      - name: Additions labs (pytest)
+        run: pytest -q labs/additions
+
+  additions-node:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/additions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm test
+
+  additions-playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r labs/additions/06-otel-playwright-checkout/requirements.txt
+      - working-directory: labs/additions
+        run: npm install
+      - working-directory: labs/additions/06-otel-playwright-checkout/synthetic
+        run: npx playwright install --with-deps chromium
+      - working-directory: labs/additions/06-otel-playwright-checkout/synthetic
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: labs/additions/06-otel-playwright-checkout/synthetic/playwright-report
+
+  additions-terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/additions/04-docker-terraform-webhooks/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - working-directory: labs/additions/04-docker-terraform-webhooks/terraform/envs/dev
+        run: terraform init -backend=false -input=false
+      - working-directory: labs/additions/04-docker-terraform-webhooks/terraform/envs/dev
+        run: terraform validate

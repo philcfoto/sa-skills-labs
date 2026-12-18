@@ -1,0 +1,9 @@
+name = "edge-experimentation-lab"
+main = "src/cloudflare-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ORIGIN = "https://example.com"   # replace with your origin (e.g. a Vercel/Netlify preview URL)
+
+# Route the worker in front of your zone once you have one:
+# routes = [{ pattern = "shop.example.com/*", zone_name = "example.com" }]

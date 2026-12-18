@@ -1,0 +1,33 @@
+# Redpanda: Kafka-API compatible, single binary, with a built-in schema registry. Console UI on :8081.
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v25.2.1
+    command:
+      - redpanda start --mode dev-container --smp 1
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+      - --schema-registry-addr internal://0.0.0.0:8086,external://0.0.0.0:18086
+    ports: ["19092:19092", "18086:18086"]
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health"]
+      interval: 5s
+
+  init-topics:
+    image: docker.redpanda.com/redpandadata/redpanda:v25.2.1
+    depends_on:
+      redpanda: {condition: service_healthy}
+    entrypoint: ["sh", "-c"]
+    command:
+      - >
+        rpk -X brokers=redpanda:9092 topic create orders.created -p 6 -r 1 &&
+        rpk -X brokers=redpanda:9092 topic create orders.created.dlq -p 1 -r 1 &&
+        rpk -X brokers=redpanda:9092 topic create messaging.triggers -p 6 -r 1
+
+  console:
+    image: docker.redpanda.com/redpandadata/console:v3.1.0
+    depends_on: [redpanda]
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+      KAFKA_SCHEMAREGISTRY_ENABLED: "true"
+      KAFKA_SCHEMAREGISTRY_URLS: http://redpanda:8086
+    ports: ["8081:8080"]

@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: stg_contacts
+    columns:
+      - name: contact_id
+        data_tests: [unique, not_null]
+      - name: email
+        data_tests: [not_null]
+  - name: stg_consents
+    columns:
+      - name: contact_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_contacts'), field: contact_id}}
+      - name: channel
+        data_tests:
+          - accepted_values: {arguments: {values: ['email', 'sms', 'push']}}
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: contact_id
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_contacts'), field: contact_id}}
+  - name: stg_campaigns
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+  - name: stg_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_type
+        data_tests:
+          - accepted_values: {arguments: {values: ['delivered', 'open', 'click', 'bounce', 'unsubscribe', 'complaint']}}

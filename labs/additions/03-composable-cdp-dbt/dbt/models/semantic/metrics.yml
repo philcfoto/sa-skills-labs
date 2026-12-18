@@ -1,0 +1,45 @@
+version: 2
+# dbt Semantic Layer (MetricFlow): define revenue once; BI tools and AI agents query the same number.
+semantic_models:
+  - name: orders
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: ordered_at
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: contact_id
+    dimensions:
+      - name: ordered_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: attributed_channel
+        type: categorical
+    measures:
+      - name: revenue_gbp
+        agg: sum
+      - name: order_count
+        agg: count
+        expr: order_id
+
+metrics:
+  - name: revenue
+    label: Revenue (GBP)
+    type: simple
+    type_params:
+      measure: revenue_gbp
+  - name: orders
+    label: Orders
+    type: simple
+    type_params:
+      measure: order_count
+  - name: average_order_value
+    label: AOV (GBP)
+    type: ratio
+    type_params:
+      numerator: revenue
+      denominator: orders

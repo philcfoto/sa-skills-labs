@@ -1,0 +1,10 @@
+{
+  "name": "consent-tcf-gpp-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IAB TCF 2.2 TC string encode/decode, GPP header decode, __tcfapi stub and Google Consent Mode v2 mapping",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

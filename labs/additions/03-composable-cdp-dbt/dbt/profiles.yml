@@ -1,0 +1,28 @@
+# Same project, three warehouses. Pick with: dbt build --target duckdb|snowflake|bigquery
+composable_cdp:
+  target: duckdb
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'cdp.duckdb') }}"
+      threads: 4
+
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: snowflake_jwt          # key-pair auth; no passwords in config
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: TRANSFORMER
+      warehouse: TRANSFORM_XS
+      database: CDP
+      schema: ANALYTICS
+      threads: 8
+
+    bigquery:
+      type: bigquery
+      method: oauth                         # gcloud auth application-default login
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: cdp_analytics
+      location: EU
+      threads: 8

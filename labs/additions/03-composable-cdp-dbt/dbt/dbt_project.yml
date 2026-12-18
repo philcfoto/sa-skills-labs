@@ -1,0 +1,29 @@
+name: composable_cdp
+version: "1.0.0"
+config-version: 2
+profile: composable_cdp
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Relative to the dbt/ folder: reuses the ESP Lab CSVs from labs/sql/data
+  esp_data_path: "../../../sql/data"
+  # Fixed "today" so results are reproducible against synthetic data
+  as_of_date: "2026-12-01"
+  lapsing_days: 90
+
+models:
+  composable_cdp:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

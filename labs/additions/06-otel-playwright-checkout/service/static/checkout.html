@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Northwind checkout</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    button { font: inherit; padding: 8px 16px; cursor: pointer; }
+    .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #ddd; }
+    #status { margin-top: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Basket</h1>
+  <div class="line"><span>Trail Jacket</span><span>£129.00</span><button data-testid="add-jacket" data-sku="trail-jacket">Add</button></div>
+  <div class="line"><span>Wool Socks</span><span>£14.00</span><button data-testid="add-socks" data-sku="wool-socks">Add</button></div>
+  <p>Items: <span data-testid="count">0</span></p>
+  <button data-testid="pay">Pay now</button>
+  <p id="status" data-testid="status" role="status"></p>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    const cart = [];
+    // fetch keepalive (like modern gtag) survives page unload and, unlike sendBeacon, is visible to Playwright
+    const send = (payload) => fetch("/collect", { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+    document.querySelectorAll("[data-sku]").forEach((b) => b.addEventListener("click", () => {
+      cart.push({ sku: b.dataset.sku, qty: 1 });
+      document.querySelector("[data-testid=count]").textContent = cart.length;
+      const ev = { event: "add_to_cart", ecommerce: { items: [{ item_id: b.dataset.sku, quantity: 1 }] } };
+      dataLayer.push(ev); send(ev);
+    }));
+    document.querySelector("[data-testid=pay]").addEventListener("click", async () => {
+      const status = document.querySelector("#status");
+      const qs = new URLSearchParams(location.search);
+      const res = await fetch("/api/checkout?" + qs.toString(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lines: cart }) });
+      const body = await res.json();
+      if (!res.ok) { status.textContent = "Payment failed: " + (body.detail || res.status); return; }
+      status.textContent = "Order confirmed " + body.order_id;
+      const ev = { event: "purchase", ecommerce: { transaction_id: body.order_id, value: body.amount, currency: body.currency, items: cart.map((l) => ({ item_id: l.sku, quantity: l.qty })) } };
+      dataLayer.push(ev); send(ev);
+    });
+  </script>
+</body>
+</html>

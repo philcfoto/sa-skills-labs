@@ -1,0 +1,59 @@
+# OpenTelemetry Collector: receive OTLP once, process, export to any backend.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+  batch: {}
+  # Belt-and-braces PII scrub before anything leaves your network
+  attributes/scrub:
+    actions:
+      - key: enduser.id
+        action: hash
+      - key: http.request.header.authorization
+        action: delete
+  # Keep every error trace, sample 20% of the rest
+  tail_sampling:
+    decision_wait: 5s
+    policies:
+      - name: errors
+        type: status_code
+        status_code: {status_codes: [ERROR]}
+      - name: slow
+        type: latency
+        latency: {threshold_ms: 1000}
+      - name: baseline
+        type: probabilistic
+        probabilistic: {sampling_percentage: 20}
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+  debug:
+    verbosity: basic
+  # Swap in or add a commercial backend without touching app code, e.g.:
+  # datadog:
+  #   api: {key: "${env:DD_API_KEY}", site: datadoghq.eu}
+  # otlphttp/newrelic:
+  #   endpoint: https://otlp.eu01.nr-data.net
+  #   headers: {api-key: "${env:NEW_RELIC_LICENSE_KEY}"}
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, attributes/scrub, tail_sampling, batch]
+      exporters: [otlp/jaeger, debug]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [debug]

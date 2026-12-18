@@ -1,0 +1,20 @@
+{
+  "name": "graphql-commerce-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Storefront-style GraphQL API with Shopify-like calculated query cost and leaky-bucket throttling",
+  "scripts": {
+    "start": "tsx src/http.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "graphql": "^17.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.0"
+  }
+}

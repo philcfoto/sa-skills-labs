@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: dim_customers
+    description: One row per contact with RFM scores, segment and latest consent
+    columns:
+      - name: contact_id
+        data_tests: [unique, not_null]
+      - name: rfm_segment
+        data_tests:
+          - accepted_values: {arguments: {values: ['prospect', 'champion', 'high_value_lapsing', 'lapsing', 'active']}}
+  - name: fct_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: fct_email_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: audience_lapsing_vip_email
+    description: High-value lapsing customers with email consent; synced by reverse ETL
+    columns:
+      - name: contact_id
+        data_tests: [unique, not_null]
+      - name: email
+        data_tests: [not_null, unique]

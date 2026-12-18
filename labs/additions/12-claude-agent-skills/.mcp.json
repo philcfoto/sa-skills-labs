@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "martech-demo-py": {
+      "command": "python",
+      "args": ["../../../demos/martech-mcp-server/server.py"]
+    },
+    "martech-demo-ts": {
+      "command": "npx",
+      "args": ["tsx", "../01-typescript-mcp-server/src/stdio.ts"]
+    }
+  }
+}

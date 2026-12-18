@@ -1,0 +1,18 @@
+{
+  "name": "sa-additions-labs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node/TypeScript labs for the skills recommended in skills/17 (npm workspaces)",
+  "workspaces": [
+    "01-typescript-mcp-server",
+    "02-graphql-commerce",
+    "06-otel-playwright-checkout/synthetic",
+    "07-consent-tcf-gpp",
+    "11-edge-experimentation"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": { "node": ">=22" }
+}

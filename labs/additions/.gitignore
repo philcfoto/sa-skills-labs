@@ -1,0 +1,21 @@
+# dbt
+03-composable-cdp-dbt/dbt/target/
+03-composable-cdp-dbt/dbt/logs/
+03-composable-cdp-dbt/dbt/dbt_packages/
+03-composable-cdp-dbt/dbt/*.duckdb
+03-composable-cdp-dbt/dbt/.user.yml
+03-composable-cdp-dbt/reverse_etl/output/
+03-composable-cdp-dbt/reverse_etl/.sync_state.json
+# terraform
+**/.terraform/
+**/.build/
+*.tfstate
+*.tfstate.*
+*.tfplan
+# playwright
+06-otel-playwright-checkout/synthetic/test-results/
+06-otel-playwright-checkout/synthetic/playwright-report/
+# wrangler / vercel / netlify
+11-edge-experimentation/.wrangler/
+11-edge-experimentation/.vercel/
+11-edge-experimentation/.netlify/

@@ -1,0 +1,21 @@
+{
+  "name": "ts-martech-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript port of the martech MCP server: zod schemas, typed domain model, in-memory MCP tests",
+  "scripts": {
+    "start": "tsx src/stdio.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^7.0.0"
+  }
+}
