@@ -16,3 +16,41 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest -q
       - run: python client_demo.py
+
+  sql-python-apis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r labs/python/requirements.txt duckdb sqlglot
+      - name: SQL solutions (T-SQL → DuckDB)
+        run: python labs/sql/scripts/verify.py
+      - name: Python labs
+        run: pytest labs/python -q
+      - name: Start mock API
+        run: |
+          uvicorn labs.shared.mock_api.app:app --port 8080 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8080/health && break; sleep 1; done
+      - name: Postman collection (Newman, mock folders)
+        run: >
+          npx --yes newman run labs/apis/postman/sa-labs.postman_collection.json
+          -e labs/apis/postman/mock.postman_environment.json
+          --folder "01 Mock API: fundamentals" --folder "02 Meta Conversions API"
+          --folder "03 Google Ads click conversions" --folder "05 Financial markets (mock)"
+
+  javascript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: labs/javascript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm test

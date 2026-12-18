@@ -1,0 +1,907 @@
+{
+  "info": {
+    "name": "SA Labs: API integration patterns",
+    "_postman_id": "8a8c6a5e-6b7e-4d33-9a64-5a1ab0000001",
+    "description": "Auth, pagination, rate limits, retries, idempotency, signed webhooks; Meta Conversions API; Google Ads click conversions; retail and financial-markets APIs. Folders 01\u201303 and 05 run against the local mock (CI runs them with Newman). Folders 04 and 06 call live public APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Mock API: fundamentals",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('status ok', () => pm.expect(pm.response.json().status).to.eql('ok'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Auth: missing key \u2192 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/v1/products",
+            "description": "Shows the error your integration gets when credentials are missing. Never retry a 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401 without X-API-Key', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Products: page pagination",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/products?page=2&per_page=25",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "pm.test('page 2 of N', () => { pm.expect(b.page).to.eql(2); pm.expect(b.data.length).to.eql(25); });",
+                  "pm.test('X-Total-Count header', () => pm.expect(Number(pm.response.headers.get('X-Total-Count'))).to.eql(b.total));",
+                  "pm.test('rate-limit headers present', () => pm.expect(pm.response.headers.has('X-RateLimit-Remaining')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Contacts: cursor page 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/contacts?brand_id=1&limit=50",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "pm.test('has more + cursor', () => { pm.expect(b.has_more).to.be.true; pm.expect(b.next_cursor).to.be.a('string'); });",
+                  "pm.collectionVariables.set('next_cursor', b.next_cursor);",
+                  "pm.collectionVariables.set('last_id_page1', b.data[b.data.length - 1].contact_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Contacts: cursor page 2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/contacts?brand_id=1&limit=50&cursor={{next_cursor}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "pm.test('continues after page 1', () => pm.expect(b.data[0].contact_id).to.be.above(Number(pm.collectionVariables.get('last_id_page1'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Orders since date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/orders?since=2026-11-01&limit=20",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('all orders on/after since', () => pm.response.json().data.forEach(o => pm.expect(o.order_at >= '2026-11-01').to.be.true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Flaky: attempt 1 \u2192 503 + Retry-After",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/flaky?key={{flaky_key}}&failures=1",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('flaky_key', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('503 with Retry-After', () => { pm.response.to.have.status(503); pm.expect(pm.response.headers.get('Retry-After')).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Flaky: attempt 2 \u2192 200",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/flaky?key={{flaky_key}}&failures=1",
+            "description": "In code you'd loop with backoff (see the Python/JS api clients). Here the retry is a second request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('retry succeeds', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Track event (Idempotency-Key)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idem_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/events",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"Order Completed\",\n  \"user_id\": \"U-1001\",\n  \"properties\": {\n    \"order_id\": \"NW-1\",\n    \"revenue\": 134.0,\n    \"currency\": \"GBP\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('idem_key', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('202 accepted', () => pm.response.to.have.status(202));",
+                  "pm.collectionVariables.set('message_id', pm.response.json().message_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Track event retry (same key) \u2192 replayed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idem_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/events",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"Order Completed\",\n  \"user_id\": \"U-1001\",\n  \"properties\": {\n    \"order_id\": \"NW-1\",\n    \"revenue\": 134.0,\n    \"currency\": \"GBP\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 replay, same message_id', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.headers.get('Idempotent-Replayed')).to.eql('true');",
+                  "  pm.expect(pm.response.json().message_id).to.eql(pm.collectionVariables.get('message_id'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Webhook: get signed sample",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/webhooks/sample",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set('wh_body', b.raw_body);",
+                  "pm.collectionVariables.set('wh_sig', b.headers['X-Lab-Signature']);",
+                  "// Verify the HMAC ourselves with CryptoJS (available in the Postman sandbox)",
+                  "const parts = Object.fromEntries(b.headers['X-Lab-Signature'].split(',').map(p => p.split('=')));",
+                  "const mac = CryptoJS.HmacSHA256(parts.t + '.' + b.raw_body, pm.environment.get('webhook_secret')).toString();",
+                  "pm.test('signature verifies in Postman', () => pm.expect(mac).to.eql(parts.v1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Webhook: verify endpoint (valid)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Signature",
+                "value": "{{wh_sig}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/v1/webhooks/verify",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{{wh_body}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('valid', () => pm.expect(pm.response.json().valid).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Webhook: tampered body (invalid)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Signature",
+                "value": "{{wh_sig}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/v1/webhooks/verify",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{{wh_body}} ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('tampering detected', () => pm.expect(pm.response.json().valid).to.be.false);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Meta Conversions API",
+      "item": [
+        {
+          "name": "Purchase event (hashed, dedupe-ready)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{meta_base}}/{{meta_graph_version}}/{{meta_dataset_id}}/events?access_token={{meta_access_token}}",
+            "description": "Mock by default. With the live environment this posts to graph.facebook.com. Use a test_event_code so events show in Events Manager \u2192 Test events, not in reporting.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": [\n    {\n      \"event_name\": \"Purchase\",\n      \"event_time\": {{event_time}},\n      \"event_id\": \"{{event_id}}\",\n      \"action_source\": \"website\",\n      \"event_source_url\": \"https://shop.example.com/checkout/thanks\",\n      \"user_data\": {\n        \"em\": [\"{{em_hash}}\"],\n        \"ph\": [\"{{ph_hash}}\"],\n        \"client_ip_address\": \"203.0.113.10\",\n        \"client_user_agent\": \"Mozilla/5.0 (Postman lab)\",\n        \"fbp\": \"fb.1.1765000000000.1234567890\"\n      },\n      \"custom_data\": {\"currency\": \"GBP\", \"value\": 134.00, \"order_id\": \"NW-100234\",\n                      \"content_type\": \"product\", \"content_ids\": [\"SKU-0012\", \"SKU-0044\"]}\n    }\n  ],\n  \"test_event_code\": \"{{meta_test_event_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Normalise + SHA-256 PII before sending (Meta requires hashed customer information)",
+                  "const norm = s => s.trim().toLowerCase();",
+                  "pm.collectionVariables.set('em_hash', CryptoJS.SHA256(norm(pm.environment.get('customer_email') || 'jane.doe@example.com')).toString());",
+                  "pm.collectionVariables.set('ph_hash', CryptoJS.SHA256('447700900123').toString());",
+                  "pm.collectionVariables.set('event_time', Math.floor(Date.now() / 1000));",
+                  "pm.collectionVariables.set('event_id', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('1 event received', () => pm.expect(pm.response.json().events_received).to.eql(1));",
+                  "pm.test('no warnings (mock only)', () => { const m = pm.response.json().messages; if (m) pm.expect(m).to.be.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bad request: unhashed email (see warning)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{meta_base}}/{{meta_graph_version}}/{{meta_dataset_id}}/events?access_token={{meta_access_token}}",
+            "description": "Mock-only teaching request: shows the three most common CAPI mistakes.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"data\":[{\"event_name\":\"Purchase\",\"event_time\":{{event_time}},\"action_source\":\"website\",\n\"user_data\":{\"em\":[\"jane.doe@example.com\"]},\"custom_data\":{\"currency\":\"GBP\",\"value\":10}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('event_time', Math.floor(Date.now() / 1000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('warns about hashing / dedupe / EMQ', () => {",
+                  "  const m = (pm.response.json().messages || []).join(' ');",
+                  "  pm.expect(m).to.include('SHA-256'); pm.expect(m).to.include('event_id');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Google Ads click conversions",
+      "item": [
+        {
+          "name": "uploadClickConversions (gclid + enhanced)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "developer-token",
+                "value": "{{gads_developer_token}}"
+              },
+              {
+                "key": "login-customer-id",
+                "value": "{{gads_login_customer_id}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gads_oauth_access_token}}"
+              }
+            ],
+            "url": "{{gads_base}}/{{gads_api_version}}/customers/{{gads_customer_id}}:uploadClickConversions",
+            "description": "Live: needs a developer token, OAuth access token and a test account. login-customer-id is your manager (MCC) account, digits only.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conversions\": [\n    {\n      \"conversionAction\": \"customers/{{gads_customer_id}}/conversionActions/{{gads_conversion_action_id}}\",\n      \"conversionDateTime\": \"{{gads_dt}}\",\n      \"conversionValue\": 134.0,\n      \"currencyCode\": \"GBP\",\n      \"orderId\": \"NW-100234\",\n      \"gclid\": \"{{gclid}}\",\n      \"userIdentifiers\": [{\"hashedEmail\": \"{{g_em_hash}}\"}, {\"hashedPhoneNumber\": \"{{g_ph_hash}}\"}]\n    }\n  ],\n  \"partialFailure\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Google wants yyyy-mm-dd hh:mm:ss+|-hh:mm and SHA-256 of normalised identifiers",
+                  "const d = new Date(); const p = n => String(n).padStart(2, '0');",
+                  "pm.collectionVariables.set('gads_dt', `${d.getUTCFullYear()}-${p(d.getUTCMonth()+1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}+00:00`);",
+                  "pm.collectionVariables.set('g_em_hash', CryptoJS.SHA256('jane.doe@example.com').toString());",
+                  "pm.collectionVariables.set('g_ph_hash', CryptoJS.SHA256('+447700900123').toString());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('no partial failure', () => pm.expect(pm.response.json().partialFailureError).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Partial failure example (bad date format)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "developer-token",
+                "value": "{{gads_developer_token}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{gads_oauth_access_token}}"
+              }
+            ],
+            "url": "{{gads_base}}/{{gads_api_version}}/customers/{{gads_customer_id}}:uploadClickConversions",
+            "description": "Mock-only teaching request: partial failure means HTTP 200 but per-row errors, so always inspect partialFailureError.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"conversions\":[{\"conversionAction\":\"customers/{{gads_customer_id}}/conversionActions/{{gads_conversion_action_id}}\",\n\"conversionDateTime\":\"18/12/2026 10:00\",\"gclid\":\"abc\"}],\"partialFailure\":true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('partialFailureError returned', () => pm.expect(pm.response.json().partialFailureError).to.exist);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Retail APIs (live)",
+      "item": [
+        {
+          "name": "Fake Store API: products (no key)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://fakestoreapi.com/products?limit=5",
+            "description": "Free public practice API for product catalogue work."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Shopify Admin GraphQL: first 5 products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Shopify-Access-Token",
+                "value": "{{shopify_admin_token}}"
+              }
+            ],
+            "url": "https://{{shopify_store}}.myshopify.com/admin/api/{{shopify_api_version}}/graphql.json",
+            "description": "Needs a free Shopify Partner development store and an Admin API access token from a custom app. Check the latest stable API version.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ products(first: 5) { edges { node { id title totalInventory } } } }\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('query cost reported', () => pm.expect(pm.response.json().extensions.cost).to.exist);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stripe (test mode): create PaymentIntent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{stripe_test_secret_key}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": "https://api.stripe.com/v1/payment_intents",
+            "description": "Use your sk_test_ key only. Amounts are in minor units (pence). Note the Idempotency-Key header.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "amount",
+                  "value": "13400"
+                },
+                {
+                  "key": "currency",
+                  "value": "gbp"
+                },
+                {
+                  "key": "automatic_payment_methods[enabled]",
+                  "value": "true"
+                },
+                {
+                  "key": "metadata[order_id]",
+                  "value": "NW-100234"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 + requires_payment_method', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('requires_payment_method'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Financial markets (mock)",
+      "item": [
+        {
+          "name": "Mock: quotes (GBX vs USD)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/markets/quotes?symbols=VOD.L,HSBA.L,AAPL",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('London quotes in pence (GBX)', () => pm.expect(pm.response.json().quotes.find(q => q.symbol === 'VOD.L').currency).to.eql('GBX'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mock: FX latest (base GBP)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{api_key}}"
+              }
+            ],
+            "url": "{{base_url}}/v1/fx/latest?base=GBP",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('USD rate present', () => pm.expect(pm.response.json().rates.USD).to.be.above(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Financial markets (live)",
+      "item": [
+        {
+          "name": "Frankfurter: ECB reference rates (no key)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://api.frankfurter.dev/v2/rates?base=GBP",
+            "description": "Free ECB reference rates. Daily, not real-time: be explicit about this in any architecture."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Alpha Vantage: global quote",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=VOD.LON&apikey={{alphavantage_key}}",
+            "description": "Free API key from alphavantage.co (low daily quota). Free-tier data is delayed and not licensed for redistribution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "next_cursor",
+      "value": ""
+    },
+    {
+      "key": "last_id_page1",
+      "value": ""
+    },
+    {
+      "key": "flaky_key",
+      "value": ""
+    },
+    {
+      "key": "idem_key",
+      "value": ""
+    },
+    {
+      "key": "message_id",
+      "value": ""
+    },
+    {
+      "key": "wh_body",
+      "value": ""
+    },
+    {
+      "key": "wh_sig",
+      "value": ""
+    },
+    {
+      "key": "em_hash",
+      "value": ""
+    },
+    {
+      "key": "ph_hash",
+      "value": ""
+    },
+    {
+      "key": "event_time",
+      "value": ""
+    },
+    {
+      "key": "event_id",
+      "value": ""
+    },
+    {
+      "key": "gads_dt",
+      "value": ""
+    },
+    {
+      "key": "g_em_hash",
+      "value": ""
+    },
+    {
+      "key": "g_ph_hash",
+      "value": ""
+    }
+  ]
+}

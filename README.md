@@ -16,6 +16,16 @@ Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson M
 | 🔄 **[VENDOR-STATUS.md](VENDOR-STATUS.md)** | 2024–2026 rebrands, acquisitions and sunsets (Adobe CX Enterprise, Data 360, SitecoreAI…) |
 | 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,485 Q&As** (138 vendors × 10, plus 21 recommended additions × 5) ready to import to Anki/Quizlet |
 
+## Core skills labs: SQL · Python · JavaScript · APIs
+All four share one synthetic ESP dataset and a local mock API, and all run in CI. See **[labs/README.md](labs/README.md)**.
+
+| Track | Highlights | Checks |
+|---|---|---|
+| [SQL](labs/sql) | SQL Server 2022 in Docker; ESP schema (Adobe Campaign, Acoustic, Dotdigital, Klaviyo); **30 graded exercises** with solutions | 30/30 solutions verified |
+| [Python](labs/python) | Resilient API client, PII hashing, **Meta CAPI + Google Ads** conversions, signed webhooks, pandas RFM, FX portfolio | 21 tests |
+| [JavaScript](labs/javascript) | GA4 data layer + validator, fetch client, Web Crypto hashing, Node webhook server, SPA page views | 7 tests |
+| [APIs](labs/apis) | Postman collection: pagination, rate limits, idempotency, webhooks, CAPI, Google Ads, Shopify, Stripe, market data | 25 Newman assertions |
+
 ## Runnable demos
 | Demo | What it proves | Status |
 |---|---|---|
@@ -48,7 +58,7 @@ Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson M
 | 16 | [SEO & social](skills/16-seo-social.md) | Semrush, Ahrefs, Screaming Frog, Sprinklr, Brandwatch, Meltwater |
 | 17 | [**Recommended additions**](skills/17-recommended-additions.md) | TypeScript, GraphQL, Snowflake, dbt, Docker, Terraform, Kafka, OTel, Playwright, CMPs/TCF, clean rooms, retail media, CIAM, Stripe, edge, Contentsquare, Fivetran/RudderStack, Claude platform, cloud agent platforms, C4/Mermaid, cloud cert |
 
-*Scope note: core SQL, Python, JavaScript and REST API skills are covered in separate labs, so they're deliberately not repeated here.*
+*Core SQL, Python, JavaScript and API skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
 
 ## Repo layout
 ```
@@ -57,10 +67,11 @@ Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson M
 ├── VENDOR-STATUS.md     rebrands / sunsets with sources
 ├── qa-flashcards.csv    all Q&As for spaced repetition
 ├── skills/              17 category guides
+├── labs/                SQL · Python · JavaScript · APIs (shared data + mock API)
 ├── demos/               runnable demos (+ specs to build)
 ├── docs/                legacy migration playbooks
 ├── templates/           lab README template
-└── .github/workflows/   CI (tests for demos)
+└── .github/workflows/   CI (tests for labs and demos)
 ```
 
 ## Licence

@@ -1,0 +1,13 @@
+{
+  "name": "sa-javascript-labs",
+  "version": "1.0.0",
+  "description": "JavaScript labs for Solutions Architects: data layer, API client, hashing, webhooks, SPA tracking",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "webhooks": "node src/webhookServer.js",
+    "client": "node src/apiClient.js"
+  }
+}
