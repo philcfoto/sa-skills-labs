@@ -1,0 +1,11 @@
+{
+  "event_name": "Purchase",
+  "event_id": "",
+  "event_time": "28/11/2026 09:14",
+  "order_id": 820982911946154508,
+  "currency": "gbp",
+  "value": 217.99,
+  "user": {"email": "jane.doe@example.com"},
+  "items": [],
+  "coupon_cde": "BF20"
+}

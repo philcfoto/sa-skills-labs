@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "title": "Get the order ID as a string without touching the big number",
+    "why": "Platform IDs overflow JavaScript numbers. Take it from the GraphQL GID string instead of .id.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": ".admin_graphql_api_id | split(\"/\") | last",
+    "expected_output": [
+      "\"820982911946154508\""
+    ]
+  },
+  {
+    "id": 2,
+    "title": "List each line item's SKU and quantity",
+    "why": "The first thing you check on a customer's sample payload.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": "[.line_items[] | {sku, quantity}]",
+    "expected_output": [
+      "[{\"sku\":\"SKU-1\",\"quantity\":2},{\"sku\":\"SKU-2\",\"quantity\":1}]"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Net revenue per line after discounts",
+    "why": "Prices are strings (good). Convert with tonumber only for the maths.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": "[.line_items[] | {sku, net: (((.price|tonumber) * .quantity) - ([.discount_allocations[].amount|tonumber] | add // 0))}]",
+    "expected_output": [
+      "[{\"sku\":\"SKU-1\",\"net\":168},{\"sku\":\"SKU-2\",\"net\":39.99}]"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Turn note_attributes into a lookup object",
+    "why": "Click IDs (fbp, gclid) often arrive as name/value pairs; ad APIs want them as fields.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": ".note_attributes | from_entries",
+    "expected_output": [
+      "{\"fbp\":\"fb.1.1764316443000.1098115397\",\"gclid\":\"Cj0KCQiA-lab-synthetic-gclid\"}"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Build the canonical purchase event",
+    "why": "A first-draft mapping in jq, before it becomes code or CDP config (compare with transform.py).",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": "{event_name: \"purchase\", event_id: (\"order-\" + (.admin_graphql_api_id | split(\"/\") | last)), currency, value: .total_price, items: [.line_items[] | {item_id: .sku, quantity, price}]}",
+    "expected_output": [
+      "{\"event_name\":\"purchase\",\"event_id\":\"order-820982911946154508\",\"currency\":\"GBP\",\"value\":\"217.99\",\"items\":[{\"item_id\":\"SKU-1\",\"quantity\":2,\"price\":\"89.00\"},{\"item_id\":\"SKU-2\",\"quantity\":1,\"price\":\"39.99\"}]}"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Redact PII before pasting a payload into a ticket",
+    "why": "Never share raw customer payloads in Jira, Slack or a vendor case.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": "walk(if type == \"object\" then del(.email, .phone, .first_name, .last_name, .zip) else . end) | {email, phone, customer}",
+    "expected_output": [
+      "{\"email\":null,\"phone\":null,\"customer\":{\"id\":115310627314723954,\"tags\":\"vip, newsletter\",\"default_address\":{\"city\":\"Milton Keynes\",\"country_code\":\"GB\"}}}"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Find every empty array (paths)",
+    "why": "Empty arrays vs missing vs null cause many mapping bugs. Find them first.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": "[paths(. == []) | map(tostring) | join(\".\")]",
+    "expected_output": [
+      "[\"line_items.0.properties\",\"line_items.1.discount_allocations\",\"refunds\"]"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Count NDJSON events by name, skipping corrupt lines",
+    "why": "Bulk files always contain a few bad lines. fromjson? skips the ones that won't parse.",
+    "input": "samples/events.ndjson",
+    "flags": [
+      "-nR"
+    ],
+    "solution": "[inputs | fromjson? | select(.event_name)] | group_by(.event_name) | map({(.[0].event_name): length}) | add",
+    "expected_output": [
+      "{\"add_to_cart\":6,\"page_view\":9,\"purchase\":10}"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Assert the payload is ready to send (true/false)",
+    "why": "A quick contract check you can run in a shell, a CI step or a Postman pre-request script.",
+    "input": "samples/order_webhook.json",
+    "flags": [],
+    "solution": "(.currency | test(\"^[A-Z]{3}$\")) and (.line_items | length > 0) and all(.line_items[]; .sku != null and .sku != \"\") and (.total_price | type == \"string\")",
+    "expected_output": [
+      "true"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Stream-convert NDJSON to CSV for a quick look in Excel",
+    "why": "-r prints raw text; @csv escapes quotes and commas correctly.",
+    "input": "samples/events.ndjson",
+    "flags": [
+      "-nRr"
+    ],
+    "solution": "[\"event_id\",\"event_name\",\"value\"], (inputs | fromjson? | select(.event_name) | [.event_id, .event_name, .value]) | @csv",
+    "expected_output": [
+      "\"event_id\",\"event_name\",\"value\"",
+      "\"evt-0001\",\"add_to_cart\",\"43.50\"",
+      "\"evt-0002\",\"purchase\",\"17.09\"",
+      "\"evt-0003\",\"purchase\",\"29.46\"",
+      "\"evt-0004\",\"purchase\",\"19.64\"",
+      "\"evt-0005\",\"page_view\",\"14.11\"",
+      "\"evt-0006\",\"add_to_cart\",\"112.08\"",
+      "\"evt-0007\",\"page_view\",\"28.70\"",
+      "\"evt-0008\",\"add_to_cart\",\"20.72\"",
+      "\"evt-0009\",\"page_view\",\"62.80\"",
+      "\"evt-0010\",\"purchase\",\"154.07\"",
+      "\"evt-0011\",\"purchase\",\"154.50\"",
+      "\"evt-0012\",\"page_view\",\"61.05\"",
+      "\"evt-0013\",\"purchase\",\"39.37\"",
+      "\"evt-0014\",\"add_to_cart\",\"41.69\"",
+      "\"evt-0015\",\"page_view\",\"151.39\"",
+      "\"evt-0016\",\"purchase\",\"179.23\"",
+      "\"evt-0017\",\"page_view\",\"153.73\"",
+      "\"evt-0018\",\"purchase\",\"53.47\"",
+      "\"evt-0019\",\"page_view\",\"145.91\"",
+      "\"evt-0020\",\"page_view\",\"149.07\"",
+      "\"evt-0021\",\"purchase\",\"57.63\"",
+      "\"evt-0022\",\"purchase\",\"141.54\"",
+      "\"evt-0023\",\"add_to_cart\",\"124.74\"",
+      "\"evt-0024\",\"add_to_cart\",\"97.38\"",
+      "\"evt-0025\",\"page_view\",\"51.89\""
+    ]
+  }
+]

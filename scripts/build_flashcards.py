@@ -1,9 +1,10 @@
-"""Rebuild qa-flashcards.csv from skills/*.md.  Usage: python scripts/build_flashcards.py .  (run from repo root)"""
+"""Rebuild qa-flashcards.csv from skills/*.md and labs/*/README.md (top-10 Q&A sections).  Usage: python scripts/build_flashcards.py .  (run from repo root)"""
 import re, csv, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 rows = []; per_vendor = {}
-for f in sorted((root/"skills").glob("*.md")):
-    cat = f.stem
+sources = sorted((root/"skills").glob("*.md")) + sorted((root/"labs").glob("*/README.md"))
+for f in sources:
+    cat = f.stem if f.parent.name == "skills" else f"labs-{f.parent.name}"
     vendor = None
     for line in f.read_text().splitlines():
         h = re.match(r"^#{2,3} (.+)$", line)

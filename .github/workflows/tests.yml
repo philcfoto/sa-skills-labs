@@ -54,3 +54,18 @@ jobs:
         with:
           node-version: "22"
       - run: npm test
+
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r labs/json/requirements.txt
+      - run: jq --version
+      - name: JSON lab (contracts, pitfalls, patching, bulk, signatures, jq, DuckDB)
+        run: pytest labs/json -q
+      - name: Demo scripts run cleanly
+        run: |
+          for f in contracts pitfalls transform patching bulk canonical; do python labs/json/src/$f.py > /dev/null; done

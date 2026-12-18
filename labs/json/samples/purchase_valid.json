@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "event_name": "purchase",
+  "event_id": "order-820982911946154508",
+  "event_time": "2026-11-28T09:14:03Z",
+  "source": "shopify",
+  "order_id": "820982911946154508",
+  "currency": "GBP",
+  "value": "217.99",
+  "consent": {"marketing": true, "analytics": true},
+  "user": {
+    "customer_id": "115310627314723954",
+    "email_sha256": "86e0b9e56c17cc4d12387e1949b85053fbe73bc3ce5a1188713a9d300cc6133d"
+  },
+  "items": [
+    {"item_id": "SKU-1", "item_name": "Trail Boot", "quantity": 2, "price": "89.00"},
+    {"item_id": "SKU-2", "item_name": "Storm Jacket", "quantity": 1, "price": "39.99"}
+  ]
+}

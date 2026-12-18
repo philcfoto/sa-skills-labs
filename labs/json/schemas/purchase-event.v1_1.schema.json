@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://philcfoto.github.io/sa-skills-labs/labs/json/schemas/purchase-event.v2.schema.json",
+  "title": "Canonical purchase event (v1.1: additive)",
+  "description": "The contract every source (web, app, Shopify, POS) must meet before an event reaches the CDP, ad platforms or the ESP.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_name",
+    "event_id",
+    "event_time",
+    "order_id",
+    "currency",
+    "value",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "event_name": {
+      "const": "purchase"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Dedupe key shared by browser and server events"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339, UTC or with offset"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "web",
+        "app",
+        "shopify",
+        "pos",
+        "crm",
+        "marketplace"
+      ]
+    },
+    "order_id": {
+      "type": "string",
+      "pattern": "^[0-9A-Za-z-]+$",
+      "description": "String, never a number: platform IDs exceed 2^53"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217"
+    },
+    "value": {
+      "$ref": "#/$defs/money"
+    },
+    "consent": {
+      "type": "object",
+      "properties": {
+        "marketing": {
+          "type": "boolean"
+        },
+        "analytics": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "customer_id": {
+          "type": "string"
+        },
+        "email_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "phone_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "item_id",
+          "quantity",
+          "price"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "price": {
+            "$ref": "#/$defs/money"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coupon": {
+      "type": "string",
+      "description": "Added in 1.1: optional, so existing producers stay valid"
+    }
+  },
+  "$defs": {
+    "money": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]{1,2})?$",
+      "description": "Decimal string in major units; pairs with currency. Never a float."
+    }
+  }
+}

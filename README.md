@@ -14,10 +14,10 @@ Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson M
 | 🗺️ **[ARCHITECTURE.md](ARCHITECTURE.md)** | Reference architecture of a composable CX stack + 10 demo stories |
 | 📅 **[ROADMAP.md](ROADMAP.md)** | 12-week build plan, ordered by interview value |
 | 🔄 **[VENDOR-STATUS.md](VENDOR-STATUS.md)** | 2024–2026 rebrands, acquisitions and sunsets (Adobe CX Enterprise, Data 360, SitecoreAI…) |
-| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,485 Q&As** (138 vendors × 10, plus 21 recommended additions × 5) ready to import to Anki/Quizlet |
+| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,495 Q&As** (138 vendors × 10, 21 recommended additions × 5, plus the JSON lab's top 10) ready to import to Anki/Quizlet |
 
-## Core skills labs: SQL · Python · JavaScript · APIs
-All four share one synthetic ESP dataset and a local mock API, and all run in CI. See **[labs/README.md](labs/README.md)**.
+## Core skills labs: SQL · Python · JavaScript · APIs · JSON
+The first four share one synthetic ESP dataset and a local mock API; the JSON lab covers the payload design underneath all of them. All five run in CI. See **[labs/README.md](labs/README.md)**.
 
 | Track | Highlights | Checks |
 |---|---|---|
@@ -25,6 +25,7 @@ All four share one synthetic ESP dataset and a local mock API, and all run in CI
 | [Python](labs/python) | Resilient API client, PII hashing, **Meta CAPI + Google Ads** conversions, signed webhooks, pandas RFM, FX portfolio | 21 tests |
 | [JavaScript](labs/javascript) | GA4 data layer + validator, fetch client, Web Crypto hashing, Node webhook server, SPA page views | 7 tests |
 | [APIs](labs/apis) | Postman collection: pagination, rate limits, idempotency, webhooks, CAPI, Google Ads, Shopify, Stripe, market data | 25 Newman assertions |
+| [JSON](labs/json) | **New:** JSON Schema contracts + breaking-change check, money/ID/timestamp pitfalls, mapping, Merge Patch vs JSON Patch, NDJSON bulk, signatures, jq, DuckDB/SQL Server JSON; **top-10 SA Q&A** | 30 tests |
 
 ## Runnable demos
 | Demo | What it proves | Status |
@@ -58,7 +59,7 @@ All four share one synthetic ESP dataset and a local mock API, and all run in CI
 | 16 | [SEO & social](skills/16-seo-social.md) | Semrush, Ahrefs, Screaming Frog, Sprinklr, Brandwatch, Meltwater |
 | 17 | [**Recommended additions**](skills/17-recommended-additions.md) | TypeScript, GraphQL, Snowflake, dbt, Docker, Terraform, Kafka, OTel, Playwright, CMPs/TCF, clean rooms, retail media, CIAM, Stripe, edge, Contentsquare, Fivetran/RudderStack, Claude platform, cloud agent platforms, C4/Mermaid, cloud cert |
 
-*Core SQL, Python, JavaScript and API skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
+*Core SQL, Python, JavaScript, API and JSON skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
 
 ## Repo layout
 ```
@@ -67,7 +68,7 @@ All four share one synthetic ESP dataset and a local mock API, and all run in CI
 ├── VENDOR-STATUS.md     rebrands / sunsets with sources
 ├── qa-flashcards.csv    all Q&As for spaced repetition
 ├── skills/              17 category guides
-├── labs/                SQL · Python · JavaScript · APIs (shared data + mock API)
+├── labs/                SQL · Python · JavaScript · APIs · JSON (shared data + mock API)
 ├── demos/               runnable demos (+ specs to build)
 ├── docs/                legacy migration playbooks
 ├── templates/           lab README template

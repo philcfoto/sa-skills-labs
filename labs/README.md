@@ -1,6 +1,6 @@
-# Core skills labs: SQL, Python, JavaScript, APIs
+# Core skills labs: SQL, Python, JavaScript, APIs, JSON
 
-These four tracks share one synthetic dataset (the **ESP Lab**: brands on Adobe Campaign, Acoustic, Dotdigital and Klaviyo, with contacts, consent, campaigns, sends, events and orders) and one local **mock API**. The same business questions therefore show up in SQL, pandas, JavaScript and Postman.
+The first four tracks share one synthetic dataset (the **ESP Lab**: brands on Adobe Campaign, Acoustic, Dotdigital and Klaviyo, with contacts, consent, campaigns, sends, events and orders) and one local **mock API**. The same business questions therefore show up in SQL, pandas, JavaScript and Postman.
 
 | Track | What's in it | Verified by |
 |---|---|---|
@@ -8,6 +8,7 @@ These four tracks share one synthetic dataset (the **ESP Lab**: brands on Adobe 
 | [**Python**](python/) | Resilient API client, PII hashing, Meta CAPI + Google Ads conversions, signed webhooks, pandas RFM report, FX/portfolio valuation | `pytest`: 21 tests |
 | [**JavaScript**](javascript/) | GA4 data layer builders + validator, fetch client, Web Crypto hashing, Node webhook server, SPA virtual page views | `node --test`: 7 tests |
 | [**APIs**](apis/) | Postman collection: auth, pagination, rate limits, idempotency, webhooks, Meta CAPI, Google Ads, Shopify, Stripe, market data | Newman: 19 requests, 25 assertions |
+| [**JSON**](json/) | JSON Schema contracts + breaking-change detector, money / 2^53 ID / timestamp pitfalls, declarative mapping, Merge Patch vs JSON Patch, NDJSON bulk + batching, canonical JSON + HMAC, 10 jq exercises, DuckDB / SQL Server JSON queries, **top-10 SA Q&A** | `pytest`: 30 tests |
 | [shared](shared/) | `generate_esp_data.py` (deterministic data) · `mock_api/` (FastAPI, Swagger at `/docs`) | Used by all of the above |
 
 ```mermaid
@@ -29,6 +30,7 @@ pip install -r labs/python/requirements.txt duckdb sqlglot
 python labs/sql/scripts/verify.py          # SQL answers
 pytest labs/python -q                      # Python
 (cd labs/javascript && npm test)           # JavaScript
+pip install -r labs/json/requirements.txt && pytest labs/json -q   # JSON
 uvicorn labs.shared.mock_api.app:app --port 8080 &
 npx newman run labs/apis/postman/sa-labs.postman_collection.json -e labs/apis/postman/mock.postman_environment.json \
   --folder "01 Mock API: fundamentals" --folder "02 Meta Conversions API" --folder "03 Google Ads click conversions" --folder "05 Financial markets (mock)"

@@ -1,0 +1,8 @@
+{
+  "customer_id": "115310627314723954",
+  "email_sha256": "86e0b9e56c17cc4d12387e1949b85053fbe73bc3ce5a1188713a9d300cc6133d",
+  "first_name": "Jane",
+  "loyalty": {"tier": "silver", "points": 1200},
+  "preferences": {"channels": ["email", "sms"], "store": "MK"},
+  "phone_sha256": "a8acc3a90a7b4e4dc65e93db9240ed26523050ef754d63b75b5161de76781436"
+}

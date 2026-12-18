@@ -1,0 +1,27 @@
+{"event_id":"evt-0001","event_name":"add_to_cart","event_time":"2026-11-28T09:07:00Z","customer_id":"115310627314723955","value":"43.50","currency":"GBP"}
+{"event_id":"evt-0002","event_name":"purchase","event_time":"2026-11-28T09:14:00Z","customer_id":"115310627314723956","value":"17.09","currency":"GBP"}
+{"event_id":"evt-0003","event_name":"purchase","event_time":"2026-11-28T09:21:00Z","customer_id":"115310627314723957","value":"29.46","currency":"GBP"}
+{"event_id":"evt-0004","event_name":"purchase","event_time":"2026-11-28T09:28:00Z","customer_id":"115310627314723958","value":"19.64","currency":"GBP"}
+{"event_id":"evt-0005","event_name":"page_view","event_time":"2026-11-28T09:35:00Z","customer_id":"115310627314723954","value":"14.11","currency":"GBP"}
+{"event_id":"evt-0006","event_name":"add_to_cart","event_time":"2026-11-28T09:42:00Z","customer_id":"115310627314723955","value":"112.08","currency":"GBP"}
+{"event_id":"evt-bad1","event_name":"purchase", "value": 12.5,}
+{"event_id":"evt-0007","event_name":"page_view","event_time":"2026-11-28T09:49:00Z","customer_id":"115310627314723956","value":"28.70","currency":"GBP"}
+{"event_id":"evt-0008","event_name":"add_to_cart","event_time":"2026-11-28T09:56:00Z","customer_id":"115310627314723957","value":"20.72","currency":"GBP"}
+{"event_id":"evt-0009","event_name":"page_view","event_time":"2026-11-28T09:03:00Z","customer_id":"115310627314723958","value":"62.80","currency":"GBP"}
+{"event_id":"evt-0010","event_name":"purchase","event_time":"2026-11-28T10:10:00Z","customer_id":"115310627314723954","value":"154.07","currency":"GBP"}
+{"event_id":"evt-0011","event_name":"purchase","event_time":"2026-11-28T10:17:00Z","customer_id":"115310627314723955","value":"154.50","currency":"GBP"}
+{"event_id":"evt-0012","event_name":"page_view","event_time":"2026-11-28T10:24:00Z","customer_id":"115310627314723956","value":"61.05","currency":"GBP"}
+{"event_id":"evt-0013","event_name":"purchase","event_time":"2026-11-28T10:31:00Z","customer_id":"115310627314723957","value":"39.37","currency":"GBP"}
+{"event_id":"evt-bad2","value":NaN}
+{"event_id":"evt-0014","event_name":"add_to_cart","event_time":"2026-11-28T10:38:00Z","customer_id":"115310627314723958","value":"41.69","currency":"GBP"}
+{"event_id":"evt-0015","event_name":"page_view","event_time":"2026-11-28T10:45:00Z","customer_id":"115310627314723954","value":"151.39","currency":"GBP"}
+{"event_id":"evt-0016","event_name":"purchase","event_time":"2026-11-28T10:52:00Z","customer_id":"115310627314723955","value":"179.23","currency":"GBP"}
+{"event_id":"evt-0017","event_name":"page_view","event_time":"2026-11-28T10:59:00Z","customer_id":"115310627314723956","value":"153.73","currency":"GBP"}
+{"event_id":"evt-0018","event_name":"purchase","event_time":"2026-11-28T10:06:00Z","customer_id":"115310627314723957","value":"53.47","currency":"GBP"}
+{"event_id":"evt-0019","event_name":"page_view","event_time":"2026-11-28T10:13:00Z","customer_id":"115310627314723958","value":"145.91","currency":"GBP"}
+{"event_id":"evt-0020","event_name":"page_view","event_time":"2026-11-28T11:20:00Z","customer_id":"115310627314723954","value":"149.07","currency":"GBP"}
+{"event_id":"evt-0021","event_name":"purchase","event_time":"2026-11-28T11:27:00Z","customer_id":"115310627314723955","value":"57.63","currency":"GBP"}
+{"event_id":"evt-0022","event_name":"purchase","event_time":"2026-11-28T11:34:00Z","customer_id":"115310627314723956","value":"141.54","currency":"GBP"}
+{"event_id":"evt-0023","event_name":"add_to_cart","event_time":"2026-11-28T11:41:00Z","customer_id":"115310627314723957","value":"124.74","currency":"GBP"}
+{"event_id":"evt-0024","event_name":"add_to_cart","event_time":"2026-11-28T11:48:00Z","customer_id":"115310627314723958","value":"97.38","currency":"GBP"}
+{"event_id":"evt-0025","event_name":"page_view","event_time":"2026-11-28T11:55:00Z","customer_id":"115310627314723954","value":"51.89","currency":"GBP"}

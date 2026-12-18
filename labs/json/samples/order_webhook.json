@@ -1,0 +1,36 @@
+{
+  "id": 820982911946154508,
+  "admin_graphql_api_id": "gid://shopify/Order/820982911946154508",
+  "name": "#1042",
+  "created_at": "2026-11-28T09:14:03+00:00",
+  "currency": "GBP",
+  "total_price": "217.99",
+  "subtotal_price": "207.99",
+  "total_tax": "36.33",
+  "financial_status": "paid",
+  "test": false,
+  "email": " Jane.Doe@Example.com ",
+  "phone": "07700 900123",
+  "buyer_accepts_marketing": true,
+  "landing_site": "/?utm_source=klaviyo&utm_medium=email&utm_campaign=bf-2026",
+  "note_attributes": [
+    {"name": "fbp", "value": "fb.1.1764316443000.1098115397"},
+    {"name": "gclid", "value": "Cj0KCQiA-lab-synthetic-gclid"}
+  ],
+  "customer": {
+    "id": 115310627314723954,
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "tags": "vip, newsletter",
+    "default_address": {"city": "Milton Keynes", "zip": "MK9 2FP", "country_code": "GB"}
+  },
+  "line_items": [
+    {"id": 866550311766439020, "sku": "SKU-1", "title": "Trail Boot", "quantity": 2, "price": "89.00",
+     "discount_allocations": [{"amount": "10.00"}], "properties": []},
+    {"id": 141249953214522974, "sku": "SKU-2", "title": "Storm Jacket", "quantity": 1, "price": "39.99",
+     "discount_allocations": [], "properties": [{"name": "gift_wrap", "value": "yes"}]}
+  ],
+  "shipping_lines": [{"title": "Next day", "price": "10.00"}],
+  "discount_codes": [{"code": "BF20", "amount": "10.00", "type": "fixed_amount"}],
+  "refunds": []
+}
