@@ -15,8 +15,8 @@ These are the gaps most often seen in 2026 martech/CX Solutions Architect job sp
 | 9 | **OpenTelemetry** | Vendor-neutral observability standard | Checkout reliability lab | Low |
 | 10 | **Playwright** | Synthetic journeys and testing (modern RapidSpike-style scripting) | Commerce + observability labs | Low |
 | 11 | **Consent Management Platforms** (OneTrust, Didomi, Usercentrics, Cookiebot) + **IAB TCF 2.2 / GPP** | Privacy is in every martech architecture | Data layer & consent demo | Low |
-| 12 | **Data clean rooms** (Snowflake/AWS Clean Rooms, Ads Data Hub, LiveRamp, InfoSum) | Retail media and privacy-safe collaboration | Write-up + diagram | Low |
-| 13 | **Retail media networks** (Criteo, Amazon Ads, Citrus/Epsilon, Rokt) | High-growth commerce media category; ties to Rokt/mParticle | Write-up | Low |
+| 12 | **Data clean rooms** (Snowflake/AWS Clean Rooms, Ads Data Hub, LiveRamp, InfoSum) | Retail media and privacy-safe collaboration | ✅ Built: [`labs/adtech`](../labs/adtech) A4 + A6, [skills 18](18-adtech-platforms.md) | Low |
+| 13 | **Retail media networks** (Criteo, Amazon Ads, Citrus/Epsilon, Rokt) | High-growth commerce media category; ties to Rokt/mParticle | ✅ Amazon Ads + AMC built in [`labs/adtech`](../labs/adtech) A4 | Low |
 | 14 | **Customer identity (CIAM)**: Auth0/Okta, Entra External ID, OAuth/OIDC | Identity is the backbone of personalisation and MCP auth | Remote MCP server with OAuth | Medium |
 | 15 | **Stripe / payments APIs** | Checkout, subscriptions, agentic payments; superb docs for labs | Commerce lab extension | Low |
 | 16 | **Vercel / Netlify / Cloudflare Workers** | Edge rendering, edge experimentation, hosting demos | SA demo kit | Low |

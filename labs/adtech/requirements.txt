@@ -1,0 +1,3 @@
+cryptography>=42
+duckdb>=1.1
+pytest>=8

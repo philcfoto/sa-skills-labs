@@ -23,6 +23,12 @@ Interviewers notice when you use a product name that's changed. Read this list b
 | OpenAI Code Interpreter | Now the **Python / data analysis tool** in ChatGPT | 2024+ | Update the CV wording |
 | Microsoft Teams connectors | Office 365 connectors retiring → **Workflows** webhooks | 2024–2026 | Use Workflows in labs |
 | Core Web Vitals | **INP** replaced FID | Mar 2024 | LCP, INP, CLS |
+| LiveRamp | **Acquired by Publicis Groupe** (~US$2.2B EV); FTC consent order requires neutrality and non-discriminatory access; runs independently under Scott Howe | Announced May 2026, completed 2 Nov 2026 | "LiveRamp (now part of Publicis, operating independently)" |
+| The Trade Desk | **Kokai** replaced Solimar (almost all clients by Feb 2026); **Kokai Zuma** release adds agentic automation; **OpenTTD** portal (UID2, EUID, OpenPass, OpenAds, OpenPath) | Feb–Aug 2026 | "TTD Kokai", not Solimar |
+| Display & Video 360 API | **v4** current; v3 sunset 7 Oct 2025; campaign/IO targeting retired 23 Feb 2026; EU political ads declaration required on new line items since 8 Sept 2025 | 2025–2026 | Show you track versioning |
+| Campaign Manager 360 API | **v5** current; v4 sunset 26 Feb 2026 | Feb 2026 | "CM360 API v5" |
+| Microsoft Invest (Xandr DSP) | **Sunset**; Microsoft partners with Amazon DSP for programmatic buying | 2025–2026 (**verify dates**) | "Xandr (legacy)" |
+| Prebid.js | **v11** current (dropped Protected Audience and video ad pods support); Microsoft's free Prebid Cache shut 30 Apr 2026 | 2026 | "Prebid 11" |
 | BigCommerce | Company rebranded as **Commerce** (BigCommerce remains a product brand) | 2025 (**verify**) | "BigCommerce (Commerce)" |
 
 ## Suggested CV wording tweaks

@@ -69,3 +69,17 @@ jobs:
       - name: Demo scripts run cleanly
         run: |
           for f in contracts pitfalls transform patching bulk canonical; do python labs/json/src/$f.py > /dev/null; done
+
+  adtech:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r labs/adtech/requirements.txt
+      - name: Adtech lab (OpenRTB, UID2, CM360/DV360, Amazon/AMC, TikTok, clean room)
+        run: pytest labs/adtech -q
+      - name: Demo scripts run cleanly
+        run: |
+          for f in openrtb uid2 gmp amazon_ads tiktok cleanroom; do python labs/adtech/src/$f.py > /dev/null; done

@@ -23,6 +23,9 @@ Each week has four parts:
 | 11 | **CRM + BI + agents** | Lead-to-revenue loop (HubSpot/Salesforce DE); BI bake-off; campaign-analyst agent with human approval | 08, 06, 14 (E–F) |
 | 12 | **Cloud + delivery + polish** | Multicloud webhook-to-warehouse (Terraform); discovery-to-SOW kit; agentic commerce position paper; pin top 6 repos | 12, 15, 14 (I), 16 |
 
+## Bonus track: adtech platforms (skills 18)
+Slot in after week 3 if you're applying to adtech, retail media or agency-side SA roles. **Read** [18 · Adtech Platforms](skills/18-adtech-platforms.md); **build/extend** [`labs/adtech`](labs/adtech) (run the six modules, then add a Postman folder against the TikTok Events API and Amazon Ads sandboxes); **say** a 3-minute walkthrough of "one purchase, three platforms" (A5) and "why AMC returned nothing" (A4); **recall** the 90 adtech flashcards.
+
 ## Light-touch / legacy (read the Q&A only)
 Maxymiser, Qubit Opentag, Joomla, QlikView (know the Qlik Sense path), HCL Commerce, Insightly, SugarCRM, Creatio, Opsgenie, Chartbeat, Conviva, Treasure Data, Optimove, Sprinklr/Brandwatch/Meltwater.
 

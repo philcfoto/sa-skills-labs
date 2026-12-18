@@ -2,6 +2,8 @@
 
 **CV line:** Meta (Ads Manager, Business portfolio, Events Manager, Meta Pixel, Conversions API with deduplication and Event Match Quality, Commerce Manager catalogues, Advantage+ catalogue ads); Google (Google Ads Search, Shopping, Performance Max; conversion tracking and Enhanced Conversions; Google Merchant Center; Consent Mode v2; Google Ads API); Microsoft Ads
 
+> **Adtech gap-fill:** DSPs (The Trade Desk, DV360, Amazon DSP), Campaign Manager 360, AMC, TikTok Events API and LiveRamp are in [18 · Adtech Platforms](18-adtech-platforms.md) with a runnable lab in [`labs/adtech`](../labs/adtech).
+
 > **Overlap note:** Meta CAPI and Google Ads conversion labs are already planned in your **Meta CAPI lab** work. This file **reuses** those labs, adds the surrounding platform knowledge (catalogues, campaign types, consent, measurement) and gives the Q&A. API mechanics are not repeated.
 
 ## How a Solutions Architect talks about this category
