@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Layer + Consent Mode v2 Demo · Northwind Outfitters</title>
+<meta name="description" content="Solutions Architect demo: GA4 e-commerce dataLayer, Google Consent Mode v2, and browser/server event deduplication.">
+
+<!-- 1. Consent Mode v2 DEFAULTS: must run before any Google tag or GTM container -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('set', 'url_passthrough', true);
+</script>
+
+<!-- 2. OPTIONAL: load your own GTM web container. Replace GTM-XXXXXXX, or leave it to run offline. -->
+<script>
+  (function(){
+    var GTM_ID = new URLSearchParams(location.search).get('gtm') || 'GTM-XXXXXXX';
+    if (GTM_ID === 'GTM-XXXXXXX') return; // offline demo mode
+    dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    document.head.appendChild(s);
+  })();
+</script>
+
+<style>
+  :root{
+    --bg:#f7f6f2; --panel:#ffffff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e4e2db;
+    --accent:#1f5f4a; --accent-ink:#ffffff; --warn:#a8560b; --ok:#1f7a3f; --deny:#9b2c2c;
+    --code-bg:#14161a; --code-ink:#d7e0ea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{font-size:17px;margin:0;letter-spacing:.2px}
+  header small{color:var(--muted)}
+  .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1400px;margin:0 auto}
+  @media (max-width:980px){.wrap{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 12px}
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:640px){.products{grid-template-columns:1fr}}
+  .product{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .swatch{height:84px;border-radius:6px}
+  .product h3{font-size:15px;margin:0}
+  .price{font-weight:600}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 11px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .basket{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor}
+  .granted{color:var(--ok)} .denied{color:var(--deny)}
+  .consent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px}
+  .consent-grid div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:12px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;max-height:340px;margin:0}
+  .log-item{border-left:3px solid var(--accent);padding-left:8px;margin-bottom:10px}
+  .log-item .meta{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .tabs{display:flex;gap:6px;margin-bottom:10px}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .note{font-size:13px;color:var(--muted);margin:8px 0 0}
+  #banner{position:fixed;left:16px;right:16px;bottom:16px;max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--ink);border-radius:10px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.12);z-index:10}
+  #banner p{margin:0 0 10px}
+  #banner[hidden]{display:none}
+  .stack{display:flex;flex-direction:column;gap:20px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Northwind Outfitters <small>· fictional demo store</small></h1>
+    <small>GA4 e-commerce dataLayer · Google Consent Mode v2 · browser/server deduplication</small>
+  </div>
+  <button id="reopen" type="button">Cookie settings</button>
+</header>
+
+<main class="wrap">
+  <section class="stack">
+    <div class="card">
+      <h2>1 · Shop (each click pushes a GA4 e-commerce event)</h2>
+      <div class="products" id="products"></div>
+      <div class="basket">
+        <div><strong>Basket:</strong> <span id="basketSummary">empty</span></div>
+        <div class="row">
+          <button type="button" id="checkoutBtn">Begin checkout</button>
+          <button type="button" class="primary" id="purchaseBtn">Purchase</button>
+          <button type="button" id="identifyBtn" title="Simulates login, adds hashed email for Enhanced Conversions / CAPI">Log in (demo)</button>
+        </div>
+      </div>
+      <p class="note">No data leaves this page unless you add a GTM container (<code>?gtm=GTM-XXXX</code>). Everything is shown in the inspector.</p>
+    </div>
+
+    <div class="card">
+      <h2>2 · Consent state (Consent Mode v2)</h2>
+      <div class="consent-grid" id="consentGrid"></div>
+      <p class="note">Defaults are set to <em>denied</em> before any tag loads (advanced mode). Choices made in the banner send <code>gtag('consent','update',…)</code>.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Inspector</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="dl">dataLayer pushes</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="capi">Server event (CAPI-style)</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="why">What to point out</button>
+    </div>
+    <div id="tab-dl"><div id="log"></div></div>
+    <div id="tab-capi" hidden>
+      <p class="note" style="margin-top:0">On <strong>purchase</strong>, a server would send this to Meta Conversions API / GA4 Measurement Protocol. The <code>event_id</code> matches the browser event, so the platform keeps one (deduplication). PII is SHA-256 hashed, and it's only sent when consent allows.</p>
+      <pre id="capi">Make a purchase to generate a server payload.</pre>
+    </div>
+    <div id="tab-why" hidden>
+      <pre>Talking points
+--------------
+1. Sequencing: consent DEFAULT runs before GTM/gtag.
+2. GA4 schema: event + ecommerce{currency,value,items[]},
+   with ecommerce cleared (null) before each push.
+3. transaction_id on purchase → GA4/Ads dedupe reloads.
+4. event_id shared by browser + server → Meta CAPI dedupe.
+5. Hashed identifiers (SHA-256, normalised) → Enhanced
+   Conversions & Event Match Quality, gated by ad_user_data.
+6. Denied ad_storage → ads_data_redaction + url_passthrough.
+7. The dataLayer is the contract: GTM, Tealium, Adobe Tags,
+   Segment can all map from the same events.</pre>
+    </div>
+  </section>
+</main>
+
+<div id="banner" role="dialog" aria-labelledby="bannerTitle" aria-describedby="bannerText">
+  <p id="bannerTitle"><strong>We value your privacy</strong></p>
+  <p id="bannerText">We use cookies for analytics and personalised advertising. Choose what you're happy with. (Demo only: no real cookies are set unless you load a GTM container.)</p>
+  <div class="row">
+    <button type="button" class="primary" data-consent="all">Accept all</button>
+    <button type="button" data-consent="analytics">Analytics only</button>
+    <button type="button" data-consent="none">Reject non-essential</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const CURRENCY = 'GBP';
+  const PRODUCTS = [
+    { item_id:'NW-BOOT-01', item_name:'Trail Boot', item_brand:'Northwind', item_category:'Footwear', price:89.00, color:'#7a5c3e' },
+    { item_id:'NW-JKT-07', item_name:'Storm Jacket', item_brand:'Northwind', item_category:'Outerwear', price:129.00, color:'#2f4858' },
+    { item_id:'NW-BAG-03', item_name:'Day Pack 20L', item_brand:'Northwind', item_category:'Accessories', price:45.00, color:'#8a9a5b' }
+  ];
+  const consent = { ad_storage:'denied', analytics_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', functionality_storage:'granted', security_storage:'granted' };
+  let basket = [];
+  let user = null; // { email_sha256 }
+  let lastPurchase = null;
+
+  // ---------- Inspector: wrap dataLayer.push so every push is shown ----------
+  const logEl = document.getElementById('log');
+  const originalPush = window.dataLayer.push.bind(window.dataLayer);
+  function render(entry){
+    const isArgs = Object.prototype.toString.call(entry) === '[object Arguments]';
+    const obj = isArgs ? Array.from(entry) : entry;
+    const label = isArgs ? 'gtag(' + obj[0] + (obj[1] ? ", '" + (typeof obj[1]==='string'?obj[1]:'…') + "'" : '') + ')' : (obj && obj.event ? obj.event : (obj && obj.ecommerce === null ? 'clear ecommerce' : 'push'));
+    const div = document.createElement('div');
+    div.className = 'log-item';
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = new Date().toLocaleTimeString('en-GB') + ' · ' + label;
+    const pre = document.createElement('pre'); pre.textContent = JSON.stringify(obj, null, 2);
+    div.append(meta, pre);
+    logEl.prepend(div);
+  }
+  window.dataLayer.forEach(render); // show pre-existing consent default etc.
+  window.dataLayer.push = function(){ for (const e of arguments) render(e); return originalPush.apply(null, arguments); };
+
+  // ---------- Helpers ----------
+  const fmt = n => new Intl.NumberFormat('en-GB',{style:'currency',currency:CURRENCY}).format(n);
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+  const toItem = (p, qty=1, index) => ({ item_id:p.item_id, item_name:p.item_name, item_brand:p.item_brand, item_category:p.item_category, price:p.price, quantity:qty, ...(index!==undefined?{index}:{}) });
+  async function sha256(str){
+    const data = new TextEncoder().encode(str.trim().toLowerCase());
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  function pushEcommerce(event, ecommerce, extra){
+    window.dataLayer.push({ ecommerce: null }); // GA4 best practice: clear previous ecommerce object
+    const payload = Object.assign({ event, event_id: uid(), ecommerce }, extra || {});
+    window.dataLayer.push(payload);
+    return payload;
+  }
+  const basketValue = () => basket.reduce((s,i)=>s+i.price*i.quantity,0);
+
+  // ---------- Render products ----------
+  const productsEl = document.getElementById('products');
+  PRODUCTS.forEach((p, i) => {
+    const el = document.createElement('article'); el.className = 'product';
+    el.innerHTML = '<div class="swatch" style="background:'+p.color+'" aria-hidden="true"></div>'+
+      '<h3>'+p.item_name+'</h3><div class="price">'+fmt(p.price)+'</div>'+
+      '<div class="row"><button type="button" data-act="view">View</button><button type="button" class="primary" data-act="add">Add to basket</button></div>';
+    el.querySelector('[data-act="view"]').addEventListener('click', () => pushEcommerce('view_item', { currency:CURRENCY, value:p.price, items:[toItem(p,1,i)] }));
+    el.querySelector('[data-act="add"]').addEventListener('click', () => {
+      const existing = basket.find(b=>b.item_id===p.item_id);
+      existing ? existing.quantity++ : basket.push(toItem(p,1));
+      updateBasket();
+      pushEcommerce('add_to_cart', { currency:CURRENCY, value:p.price, items:[toItem(p,1,i)] });
+    });
+    productsEl.appendChild(el);
+  });
+  // Product list impression on load
+  pushEcommerce('view_item_list', { item_list_id:'home_featured', item_list_name:'Featured', items: PRODUCTS.map((p,i)=>toItem(p,1,i)) });
+
+  function updateBasket(){
+    const count = basket.reduce((s,i)=>s+i.quantity,0);
+    document.getElementById('basketSummary').textContent = count ? count + ' item(s) · ' + fmt(basketValue()) : 'empty';
+  }
+
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (!basket.length) { alert('Add something to the basket first.'); return; }
+    pushEcommerce('begin_checkout', { currency:CURRENCY, value:+basketValue().toFixed(2), items: basket.map(i=>({...i})) });
+  });
+
+  document.getElementById('identifyBtn').addEventListener('click', async () => {
+    const email = 'demo.shopper@example.com';
+    user = { email_sha256: await sha256(email) };
+    window.dataLayer.push({ event:'login', method:'email', user_id:'U-1001',
+      // Only expose hashed PII to tags when ad_user_data is granted
+      user_data: consent.ad_user_data === 'granted' ? { sha256_email_address: user.email_sha256 } : undefined });
+  });
+
+  document.getElementById('purchaseBtn').addEventListener('click', async () => {
+    if (!basket.length) { alert('Add something to the basket first.'); return; }
+    const transaction_id = 'T-' + Date.now().toString(36).toUpperCase();
+    const value = +basketValue().toFixed(2);
+    const shipping = 4.95, tax = +(value/6).toFixed(2); // UK VAT included (20%), shown for completeness
+    const browserEvent = pushEcommerce('purchase', { transaction_id, currency:CURRENCY, value, tax, shipping, items: basket.map(i=>({...i})) });
+    lastPurchase = { browserEvent, value, transaction_id };
+    await renderServerPayload();
+    basket = []; updateBasket();
+  });
+
+  async function renderServerPayload(){
+    if (!lastPurchase) return;
+    const { browserEvent, value } = lastPurchase;
+    const canSendUserData = consent.ad_user_data === 'granted';
+    const payload = {
+      _comment: 'Meta Conversions API style body (POST /{dataset_id}/events). Built server-side in a real implementation.',
+      data: [{
+        event_name: 'Purchase',
+        event_time: Math.floor(Date.now()/1000),
+        event_id: browserEvent.event_id,           // SAME as browser → deduplication
+        action_source: 'website',
+        event_source_url: location.href.split('?')[0],
+        user_data: canSendUserData ? {
+          em: user ? [user.email_sha256] : ['<log in first to include hashed email>'],
+          client_ip_address: '<from request>', client_user_agent: navigator.userAgent.slice(0,60)+'…',
+          fbp: '<_fbp cookie>', fbc: '<_fbc cookie if fbclid present>'
+        } : { _note: 'ad_user_data denied → send no user data (or do not send the event, per your policy)' },
+        custom_data: { currency: CURRENCY, value, order_id: browserEvent.ecommerce.transaction_id,
+          content_type: 'product', content_ids: browserEvent.ecommerce.items.map(i=>i.item_id) }
+      }],
+      consent_snapshot: { ...consent }
+    };
+    document.getElementById('capi').textContent = JSON.stringify(payload, null, 2);
+  }
+
+  // ---------- Consent banner ----------
+  const banner = document.getElementById('banner');
+  function renderConsent(){
+    const grid = document.getElementById('consentGrid'); grid.innerHTML = '';
+    Object.entries(consent).forEach(([k,v]) => {
+      const d = document.createElement('div');
+      d.innerHTML = '<code>'+k+'</code><span class="pill '+v+'">'+v+'</span>';
+      grid.appendChild(d);
+    });
+  }
+  function applyConsent(choice){
+    const all = choice === 'all', analytics = all || choice === 'analytics';
+    Object.assign(consent, {
+      analytics_storage: analytics ? 'granted':'denied',
+      ad_storage: all ? 'granted':'denied',
+      ad_user_data: all ? 'granted':'denied',
+      ad_personalization: all ? 'granted':'denied'
+    });
+    gtag('consent','update', { analytics_storage:consent.analytics_storage, ad_storage:consent.ad_storage, ad_user_data:consent.ad_user_data, ad_personalization:consent.ad_personalization });
+    window.dataLayer.push({ event:'consent_updated', consent_choice: choice });
+    try { localStorage.setItem('nw_consent', choice); } catch(e) {}
+    banner.hidden = true; renderConsent(); renderServerPayload();
+  }
+  banner.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', () => applyConsent(b.dataset.consent)));
+  document.getElementById('reopen').addEventListener('click', () => { banner.hidden = false; });
+  let saved = null; try { saved = localStorage.getItem('nw_consent'); } catch(e) {}
+  if (saved) applyConsent(saved);
+  renderConsent();
+
+  // ---------- Tabs ----------
+  document.querySelectorAll('[role="tab"]').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('[role="tab"]').forEach(x => x.setAttribute('aria-selected', String(x===t)));
+    ['dl','capi','why'].forEach(id => document.getElementById('tab-'+id).hidden = (id !== t.dataset.tab));
+  }));
+})();
+</script>
+</body>
+</html>

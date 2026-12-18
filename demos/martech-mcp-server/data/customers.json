@@ -1,0 +1,3602 @@
+[
+ {
+  "customer_id": "C0001",
+  "first_name": "Amelia",
+  "last_name": "Walker",
+  "email_hash": "sha256:3eb13b9046685257",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0002",
+  "first_name": "Mia",
+  "last_name": "Walker",
+  "email_hash": "sha256:b38a088ca65ed389",
+  "city": "Glasgow",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 233.63,
+  "days_since_last_order": 288,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0003",
+  "first_name": "Isla",
+  "last_name": "Johnson",
+  "email_hash": "sha256:5be6128e18c26797",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 261.07,
+  "days_since_last_order": 53,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0004",
+  "first_name": "Evie",
+  "last_name": "Brown",
+  "email_hash": "sha256:11ce5dd2b45ed1f0",
+  "city": "London",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 271.67,
+  "days_since_last_order": 186,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0005",
+  "first_name": "Isla",
+  "last_name": "Wright",
+  "email_hash": "sha256:2bcfbe01a28defe3",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 565.41,
+  "days_since_last_order": 332,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0006",
+  "first_name": "Freya",
+  "last_name": "Johnson",
+  "email_hash": "sha256:10f1bc81448aaa9e",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 355.66,
+  "days_since_last_order": 17,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0007",
+  "first_name": "Theo",
+  "last_name": "Williams",
+  "email_hash": "sha256:95a76d79bf3c4c06",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 59.46,
+  "days_since_last_order": 288,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0008",
+  "first_name": "George",
+  "last_name": "Taylor",
+  "email_hash": "sha256:28f49481a0a04dc4",
+  "city": "Glasgow",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0009",
+  "first_name": "Amelia",
+  "last_name": "Walker",
+  "email_hash": "sha256:b83cfe0be037e5ed",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 862.52,
+  "days_since_last_order": 233,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0010",
+  "first_name": "Theo",
+  "last_name": "Evans",
+  "email_hash": "sha256:87c5421eec24a3c5",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 79.83,
+  "days_since_last_order": 83,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0011",
+  "first_name": "Isla",
+  "last_name": "Walker",
+  "email_hash": "sha256:d0e6e6607c69dee1",
+  "city": "Manchester",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 160.48,
+  "days_since_last_order": 41,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0012",
+  "first_name": "Arthur",
+  "last_name": "Johnson",
+  "email_hash": "sha256:abf3ad39fec21bbe",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 614.15,
+  "days_since_last_order": 366,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0013",
+  "first_name": "Oscar",
+  "last_name": "Brown",
+  "email_hash": "sha256:21df306f8a0b3c33",
+  "city": "Cardiff",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 732.85,
+  "days_since_last_order": 343,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0014",
+  "first_name": "George",
+  "last_name": "Smith",
+  "email_hash": "sha256:ba6c34ab6712303a",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 319.15,
+  "days_since_last_order": 345,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0015",
+  "first_name": "Amelia",
+  "last_name": "Jones",
+  "email_hash": "sha256:c0e9ab30ed2662e9",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 612.55,
+  "days_since_last_order": 277,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0016",
+  "first_name": "Lily",
+  "last_name": "Williams",
+  "email_hash": "sha256:c8b8d9c6ed3049cf",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0017",
+  "first_name": "Oliver",
+  "last_name": "Wright",
+  "email_hash": "sha256:80bacd647a0ecfea",
+  "city": "Birmingham",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 646.33,
+  "days_since_last_order": 30,
+  "favourite_category": "Home",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0018",
+  "first_name": "Leo",
+  "last_name": "Wright",
+  "email_hash": "sha256:0a2c827e98326856",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 84.6,
+  "days_since_last_order": 292,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0019",
+  "first_name": "Ella",
+  "last_name": "Wilson",
+  "email_hash": "sha256:c07a30f2edd4253b",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 268.99,
+  "days_since_last_order": 154,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0020",
+  "first_name": "Sophie",
+  "last_name": "Smith",
+  "email_hash": "sha256:d12dbc9aaaf91531",
+  "city": "Bristol",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1081.57,
+  "days_since_last_order": 335,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0021",
+  "first_name": "Mia",
+  "last_name": "Walker",
+  "email_hash": "sha256:341ef40b57c700aa",
+  "city": "Bristol",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 63.58,
+  "days_since_last_order": 310,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0022",
+  "first_name": "Amelia",
+  "last_name": "Wilson",
+  "email_hash": "sha256:217d65a0c56811cd",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0023",
+  "first_name": "Ava",
+  "last_name": "Patel",
+  "email_hash": "sha256:d5a804eb093923de",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0024",
+  "first_name": "Harry",
+  "last_name": "Brown",
+  "email_hash": "sha256:3fe12e47ae9bec36",
+  "city": "Manchester",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0025",
+  "first_name": "Noah",
+  "last_name": "Evans",
+  "email_hash": "sha256:2d534dd0cf8ebc5a",
+  "city": "Glasgow",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 168.12,
+  "days_since_last_order": 122,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0026",
+  "first_name": "George",
+  "last_name": "Johnson",
+  "email_hash": "sha256:09e9db0adf465290",
+  "city": "Cardiff",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 62.69,
+  "days_since_last_order": 360,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0027",
+  "first_name": "Isla",
+  "last_name": "Evans",
+  "email_hash": "sha256:59e4b6714774bc58",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 83.75,
+  "days_since_last_order": 143,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0028",
+  "first_name": "Freya",
+  "last_name": "Johnson",
+  "email_hash": "sha256:fbf6e16f9b3080d5",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 141.57,
+  "days_since_last_order": 177,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0029",
+  "first_name": "Arthur",
+  "last_name": "Patel",
+  "email_hash": "sha256:aab97e494f2d4796",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1163.79,
+  "days_since_last_order": 64,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0030",
+  "first_name": "Amelia",
+  "last_name": "Williams",
+  "email_hash": "sha256:35ce884149732d6c",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 479.45,
+  "days_since_last_order": 281,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0031",
+  "first_name": "Sophie",
+  "last_name": "Khan",
+  "email_hash": "sha256:9e87e04ca2086977",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 125.42,
+  "days_since_last_order": 146,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0032",
+  "first_name": "Oscar",
+  "last_name": "Wright",
+  "email_hash": "sha256:c4bbb7a9d98868dd",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 23.91,
+  "days_since_last_order": 126,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0033",
+  "first_name": "Amelia",
+  "last_name": "Green",
+  "email_hash": "sha256:dc45d539c03f3538",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 43.61,
+  "days_since_last_order": 353,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0034",
+  "first_name": "Ella",
+  "last_name": "Taylor",
+  "email_hash": "sha256:76f2dbfecd29a36f",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 166.8,
+  "days_since_last_order": 63,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0035",
+  "first_name": "Ella",
+  "last_name": "Williams",
+  "email_hash": "sha256:3f4b1a70c074718e",
+  "city": "Bristol",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 138.98,
+  "days_since_last_order": 244,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0036",
+  "first_name": "Lily",
+  "last_name": "Walker",
+  "email_hash": "sha256:b4d7e28e271e3ee2",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 219.72,
+  "days_since_last_order": 119,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0037",
+  "first_name": "Evie",
+  "last_name": "Johnson",
+  "email_hash": "sha256:018267c47a1b5806",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 419.98,
+  "days_since_last_order": 392,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0038",
+  "first_name": "Ava",
+  "last_name": "Wright",
+  "email_hash": "sha256:06e745f988bc539c",
+  "city": "Glasgow",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1063.93,
+  "days_since_last_order": 240,
+  "favourite_category": "Outerwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0039",
+  "first_name": "Jack",
+  "last_name": "Williams",
+  "email_hash": "sha256:14f7ce8dd5bcb8d0",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 399.87,
+  "days_since_last_order": 143,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0040",
+  "first_name": "Amelia",
+  "last_name": "Brown",
+  "email_hash": "sha256:d6d7b3b833094d35",
+  "city": "London",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0041",
+  "first_name": "Arthur",
+  "last_name": "Jones",
+  "email_hash": "sha256:0692dc639424aed5",
+  "city": "Bristol",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 616.62,
+  "days_since_last_order": 84,
+  "favourite_category": "Outerwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0042",
+  "first_name": "Evie",
+  "last_name": "Evans",
+  "email_hash": "sha256:58e258880a8381be",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 272.11,
+  "days_since_last_order": 62,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0043",
+  "first_name": "Jack",
+  "last_name": "Wilson",
+  "email_hash": "sha256:e43e4288a2b5b498",
+  "city": "Cardiff",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0044",
+  "first_name": "Ella",
+  "last_name": "Wright",
+  "email_hash": "sha256:ab0e664e9c3eb2d5",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 962.38,
+  "days_since_last_order": 385,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0045",
+  "first_name": "Grace",
+  "last_name": "Patel",
+  "email_hash": "sha256:8441aefd0299436a",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 235.31,
+  "days_since_last_order": 360,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0046",
+  "first_name": "Oscar",
+  "last_name": "Patel",
+  "email_hash": "sha256:58007c0287ea7ff5",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 451.41,
+  "days_since_last_order": 189,
+  "favourite_category": "Outerwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0047",
+  "first_name": "Theo",
+  "last_name": "Evans",
+  "email_hash": "sha256:2f65fafab0ae8f08",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 70.49,
+  "days_since_last_order": 381,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0048",
+  "first_name": "Mia",
+  "last_name": "Williams",
+  "email_hash": "sha256:5c62b3a23a3c563e",
+  "city": "Birmingham",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0049",
+  "first_name": "Grace",
+  "last_name": "Roberts",
+  "email_hash": "sha256:1d34d08e7a4c75d4",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 795.28,
+  "days_since_last_order": 27,
+  "favourite_category": "Outerwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0050",
+  "first_name": "Jack",
+  "last_name": "Wright",
+  "email_hash": "sha256:ca6dfda1989bc4da",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 93.34,
+  "days_since_last_order": 286,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0051",
+  "first_name": "Alfie",
+  "last_name": "Walker",
+  "email_hash": "sha256:f295456e19675f06",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0052",
+  "first_name": "Alfie",
+  "last_name": "Davies",
+  "email_hash": "sha256:085b15fb4a8ff810",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 20.43,
+  "days_since_last_order": 231,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0053",
+  "first_name": "Leo",
+  "last_name": "Khan",
+  "email_hash": "sha256:e88da71926242b40",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 88.02,
+  "days_since_last_order": 279,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0054",
+  "first_name": "Alfie",
+  "last_name": "Smith",
+  "email_hash": "sha256:6e996e3ee3b137fc",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 671.95,
+  "days_since_last_order": 42,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0055",
+  "first_name": "Grace",
+  "last_name": "Wright",
+  "email_hash": "sha256:c35b1c8c0a4c9f7f",
+  "city": "Birmingham",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0056",
+  "first_name": "Freya",
+  "last_name": "Khan",
+  "email_hash": "sha256:db9465701ac70ec0",
+  "city": "Birmingham",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 330.51,
+  "days_since_last_order": 171,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0057",
+  "first_name": "Jack",
+  "last_name": "Smith",
+  "email_hash": "sha256:84b871bb300568d2",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 792.16,
+  "days_since_last_order": 237,
+  "favourite_category": "Home",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0058",
+  "first_name": "Amelia",
+  "last_name": "Khan",
+  "email_hash": "sha256:cc9fd3349bdf0377",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 221.82,
+  "days_since_last_order": 63,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0059",
+  "first_name": "Ella",
+  "last_name": "Jones",
+  "email_hash": "sha256:d50755d9a5d04d53",
+  "city": "Birmingham",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0060",
+  "first_name": "Isla",
+  "last_name": "Williams",
+  "email_hash": "sha256:ca3dd859c5ce099c",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 694.23,
+  "days_since_last_order": 70,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0061",
+  "first_name": "Mia",
+  "last_name": "Walker",
+  "email_hash": "sha256:9261549d3d225c30",
+  "city": "Glasgow",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 642.99,
+  "days_since_last_order": 165,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0062",
+  "first_name": "Oliver",
+  "last_name": "Taylor",
+  "email_hash": "sha256:f72169bb80962718",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 536.21,
+  "days_since_last_order": 254,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0063",
+  "first_name": "Ava",
+  "last_name": "Jones",
+  "email_hash": "sha256:c8120a8e78308930",
+  "city": "Bristol",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 85.6,
+  "days_since_last_order": 336,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0064",
+  "first_name": "Isla",
+  "last_name": "Johnson",
+  "email_hash": "sha256:1933918cfa745761",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 932.57,
+  "days_since_last_order": 117,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0065",
+  "first_name": "Sophie",
+  "last_name": "Johnson",
+  "email_hash": "sha256:ae8a781390e0a95b",
+  "city": "Birmingham",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 166.26,
+  "days_since_last_order": 126,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0066",
+  "first_name": "Grace",
+  "last_name": "Davies",
+  "email_hash": "sha256:aab612c9415d174a",
+  "city": "London",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 57.15,
+  "days_since_last_order": 327,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0067",
+  "first_name": "Ella",
+  "last_name": "Roberts",
+  "email_hash": "sha256:32ffe2944d57d880",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 210.12,
+  "days_since_last_order": 129,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0068",
+  "first_name": "Grace",
+  "last_name": "Smith",
+  "email_hash": "sha256:dd750e9890e0b95f",
+  "city": "London",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 176.32,
+  "days_since_last_order": 203,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0069",
+  "first_name": "Ava",
+  "last_name": "Khan",
+  "email_hash": "sha256:e745770418dfbc3c",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 165.56,
+  "days_since_last_order": 387,
+  "favourite_category": "Outerwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0070",
+  "first_name": "Ava",
+  "last_name": "Evans",
+  "email_hash": "sha256:e05fb8bc8a16a06c",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 158.76,
+  "days_since_last_order": 103,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0071",
+  "first_name": "Ella",
+  "last_name": "Jones",
+  "email_hash": "sha256:c11012662408a6dc",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 213.64,
+  "days_since_last_order": 59,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0072",
+  "first_name": "Theo",
+  "last_name": "Wilson",
+  "email_hash": "sha256:9c2e58deea4e3617",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 826.51,
+  "days_since_last_order": 318,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0073",
+  "first_name": "Oliver",
+  "last_name": "Williams",
+  "email_hash": "sha256:7e1ca5a1fef518a6",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0074",
+  "first_name": "Mia",
+  "last_name": "Davies",
+  "email_hash": "sha256:f357956071d79665",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 773.84,
+  "days_since_last_order": 190,
+  "favourite_category": "Accessories",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0075",
+  "first_name": "Isla",
+  "last_name": "Khan",
+  "email_hash": "sha256:a446be72364c911a",
+  "city": "London",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 89.91,
+  "days_since_last_order": 233,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0076",
+  "first_name": "Theo",
+  "last_name": "Williams",
+  "email_hash": "sha256:2cabd7e7cc6b66e5",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 768.06,
+  "days_since_last_order": 67,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0077",
+  "first_name": "Jack",
+  "last_name": "Patel",
+  "email_hash": "sha256:bee3eb791d181ee9",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 62.46,
+  "days_since_last_order": 65,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0078",
+  "first_name": "Sophie",
+  "last_name": "Williams",
+  "email_hash": "sha256:a4b1f99175424646",
+  "city": "London",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0079",
+  "first_name": "Freya",
+  "last_name": "Johnson",
+  "email_hash": "sha256:98eeac2bfe9fecaa",
+  "city": "Bristol",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 397.82,
+  "days_since_last_order": 281,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0080",
+  "first_name": "Grace",
+  "last_name": "Wilson",
+  "email_hash": "sha256:2713582cf41ea3ac",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 715.39,
+  "days_since_last_order": 341,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0081",
+  "first_name": "Arthur",
+  "last_name": "Wright",
+  "email_hash": "sha256:5a057c114ffca6b1",
+  "city": "Manchester",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1110.02,
+  "days_since_last_order": 27,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0082",
+  "first_name": "Theo",
+  "last_name": "Evans",
+  "email_hash": "sha256:9f294a8bd1846c39",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 159.14,
+  "days_since_last_order": 220,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0083",
+  "first_name": "Lily",
+  "last_name": "Jones",
+  "email_hash": "sha256:bdb025ff2451e5a4",
+  "city": "London",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 159.18,
+  "days_since_last_order": 290,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0084",
+  "first_name": "Alfie",
+  "last_name": "Jones",
+  "email_hash": "sha256:0d77c5a0e222b6a6",
+  "city": "Birmingham",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 279.75,
+  "days_since_last_order": 291,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0085",
+  "first_name": "Evie",
+  "last_name": "Davies",
+  "email_hash": "sha256:aac9331686e52753",
+  "city": "Bristol",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 472.84,
+  "days_since_last_order": 348,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0086",
+  "first_name": "Grace",
+  "last_name": "Williams",
+  "email_hash": "sha256:1eb74b5653ffd3a2",
+  "city": "London",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 142.78,
+  "days_since_last_order": 392,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0087",
+  "first_name": "Ella",
+  "last_name": "Green",
+  "email_hash": "sha256:dcb33df313eecdc6",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 216.18,
+  "days_since_last_order": 10,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0088",
+  "first_name": "Harry",
+  "last_name": "Jones",
+  "email_hash": "sha256:d83020816fcc57dd",
+  "city": "Manchester",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 312.73,
+  "days_since_last_order": 354,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0089",
+  "first_name": "Isla",
+  "last_name": "Patel",
+  "email_hash": "sha256:1d30d990a21b0307",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 73.29,
+  "days_since_last_order": 87,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0090",
+  "first_name": "Alfie",
+  "last_name": "Taylor",
+  "email_hash": "sha256:c257cf73c29d782b",
+  "city": "Manchester",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 60.95,
+  "days_since_last_order": 89,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0091",
+  "first_name": "Ava",
+  "last_name": "Davies",
+  "email_hash": "sha256:780b3657117b355b",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 837.9,
+  "days_since_last_order": 162,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0092",
+  "first_name": "Sophie",
+  "last_name": "Johnson",
+  "email_hash": "sha256:949077c27674456f",
+  "city": "London",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 504.92,
+  "days_since_last_order": 305,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0093",
+  "first_name": "George",
+  "last_name": "Evans",
+  "email_hash": "sha256:d65e59dde62d2d06",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 173.24,
+  "days_since_last_order": 231,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0094",
+  "first_name": "Freya",
+  "last_name": "Jones",
+  "email_hash": "sha256:adaa44ca8ed6ad5e",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 839.01,
+  "days_since_last_order": 34,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0095",
+  "first_name": "Lily",
+  "last_name": "Taylor",
+  "email_hash": "sha256:b576255e98549f22",
+  "city": "Manchester",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 325.9,
+  "days_since_last_order": 159,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0096",
+  "first_name": "Ava",
+  "last_name": "Jones",
+  "email_hash": "sha256:d82c75654bb907ec",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 796.09,
+  "days_since_last_order": 71,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0097",
+  "first_name": "Alfie",
+  "last_name": "Evans",
+  "email_hash": "sha256:2a60c652e7147668",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 48.94,
+  "days_since_last_order": 355,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0098",
+  "first_name": "Evie",
+  "last_name": "Davies",
+  "email_hash": "sha256:c4f9eccd7630a8a7",
+  "city": "Bristol",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 651.38,
+  "days_since_last_order": 348,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0099",
+  "first_name": "Oscar",
+  "last_name": "Roberts",
+  "email_hash": "sha256:8df661da5f07c1a5",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 159.68,
+  "days_since_last_order": 27,
+  "favourite_category": "Home",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0100",
+  "first_name": "Jack",
+  "last_name": "Smith",
+  "email_hash": "sha256:808389c8657e01c9",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 512.57,
+  "days_since_last_order": 14,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0101",
+  "first_name": "Ava",
+  "last_name": "Evans",
+  "email_hash": "sha256:781799ffb49e04cc",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 254.54,
+  "days_since_last_order": 242,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0102",
+  "first_name": "Alfie",
+  "last_name": "Patel",
+  "email_hash": "sha256:a1c7cc8a04351b64",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 813.38,
+  "days_since_last_order": 256,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0103",
+  "first_name": "Sophie",
+  "last_name": "Wilson",
+  "email_hash": "sha256:f412436011536e99",
+  "city": "London",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0104",
+  "first_name": "Harry",
+  "last_name": "Evans",
+  "email_hash": "sha256:5844f9fc114b9547",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0105",
+  "first_name": "Oliver",
+  "last_name": "Williams",
+  "email_hash": "sha256:0b36e356339b77a8",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 978.23,
+  "days_since_last_order": 235,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0106",
+  "first_name": "Mia",
+  "last_name": "Williams",
+  "email_hash": "sha256:dcb51c535b62a8df",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0107",
+  "first_name": "Grace",
+  "last_name": "Evans",
+  "email_hash": "sha256:ba22006515260718",
+  "city": "Glasgow",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 787.69,
+  "days_since_last_order": 266,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0108",
+  "first_name": "Freya",
+  "last_name": "Khan",
+  "email_hash": "sha256:4e76833a4baf0f5e",
+  "city": "Cardiff",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0109",
+  "first_name": "Isla",
+  "last_name": "Khan",
+  "email_hash": "sha256:67fd64c4a334058a",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 330.28,
+  "days_since_last_order": 30,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0110",
+  "first_name": "Leo",
+  "last_name": "Evans",
+  "email_hash": "sha256:5dc7b3e6a52964ff",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0111",
+  "first_name": "Harry",
+  "last_name": "Johnson",
+  "email_hash": "sha256:a6499cdc507b9072",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 333.44,
+  "days_since_last_order": 272,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0112",
+  "first_name": "Ella",
+  "last_name": "Taylor",
+  "email_hash": "sha256:b69f68c3e60fd420",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 892.28,
+  "days_since_last_order": 38,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0113",
+  "first_name": "Ava",
+  "last_name": "Brown",
+  "email_hash": "sha256:7e7838c9ca55e38b",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1137.68,
+  "days_since_last_order": 103,
+  "favourite_category": "Home",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0114",
+  "first_name": "Isla",
+  "last_name": "Williams",
+  "email_hash": "sha256:ffe575f665edcfe3",
+  "city": "Cardiff",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0115",
+  "first_name": "Ella",
+  "last_name": "Davies",
+  "email_hash": "sha256:8471b4b0ae1b9f69",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0116",
+  "first_name": "George",
+  "last_name": "Patel",
+  "email_hash": "sha256:4ddb1b36272c0588",
+  "city": "Birmingham",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 89.22,
+  "days_since_last_order": 29,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0117",
+  "first_name": "Grace",
+  "last_name": "Brown",
+  "email_hash": "sha256:f4d375c1a29319fa",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0118",
+  "first_name": "Alfie",
+  "last_name": "Wilson",
+  "email_hash": "sha256:ec86a890d7b00bdc",
+  "city": "London",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 47.39,
+  "days_since_last_order": 320,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0119",
+  "first_name": "Arthur",
+  "last_name": "Davies",
+  "email_hash": "sha256:ce000af03eb05181",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 413.27,
+  "days_since_last_order": 329,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0120",
+  "first_name": "Freya",
+  "last_name": "Roberts",
+  "email_hash": "sha256:51beb80eb7e6a14c",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 74.43,
+  "days_since_last_order": 74,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0121",
+  "first_name": "Grace",
+  "last_name": "Davies",
+  "email_hash": "sha256:24108e9a3f779cae",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0122",
+  "first_name": "Freya",
+  "last_name": "Brown",
+  "email_hash": "sha256:28caaa1dc35bec2c",
+  "city": "Cardiff",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 150.16,
+  "days_since_last_order": 296,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0123",
+  "first_name": "Oliver",
+  "last_name": "Smith",
+  "email_hash": "sha256:7eb162f14806f804",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 54.42,
+  "days_since_last_order": 181,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0124",
+  "first_name": "Arthur",
+  "last_name": "Jones",
+  "email_hash": "sha256:8116e3fc62e7c1a6",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 325.03,
+  "days_since_last_order": 284,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0125",
+  "first_name": "Mia",
+  "last_name": "Wright",
+  "email_hash": "sha256:66c14dca8255da61",
+  "city": "London",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 445.35,
+  "days_since_last_order": 74,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0126",
+  "first_name": "Evie",
+  "last_name": "Williams",
+  "email_hash": "sha256:d0d4ea6779928faa",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 956.4,
+  "days_since_last_order": 251,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0127",
+  "first_name": "Alfie",
+  "last_name": "Davies",
+  "email_hash": "sha256:f791f1e543f9cd6b",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0128",
+  "first_name": "Mia",
+  "last_name": "Smith",
+  "email_hash": "sha256:504e268770e7e756",
+  "city": "Glasgow",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 369.32,
+  "days_since_last_order": 57,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0129",
+  "first_name": "Ava",
+  "last_name": "Patel",
+  "email_hash": "sha256:8f96468535145890",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0130",
+  "first_name": "Grace",
+  "last_name": "Wright",
+  "email_hash": "sha256:313839757bf33a34",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 394.37,
+  "days_since_last_order": 349,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0131",
+  "first_name": "Freya",
+  "last_name": "Davies",
+  "email_hash": "sha256:8f7c1d59594b2a3a",
+  "city": "Bristol",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 130.44,
+  "days_since_last_order": 251,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0132",
+  "first_name": "Isla",
+  "last_name": "Wilson",
+  "email_hash": "sha256:713f8f8cec8be537",
+  "city": "Bristol",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 66.47,
+  "days_since_last_order": 148,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0133",
+  "first_name": "Evie",
+  "last_name": "Brown",
+  "email_hash": "sha256:0cfef6833e11bafe",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 37.48,
+  "days_since_last_order": 380,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0134",
+  "first_name": "Noah",
+  "last_name": "Johnson",
+  "email_hash": "sha256:ef5e4376a723fb72",
+  "city": "Cardiff",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 20.83,
+  "days_since_last_order": 282,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0135",
+  "first_name": "Evie",
+  "last_name": "Brown",
+  "email_hash": "sha256:bd1a8f4b88ffbd40",
+  "city": "London",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0136",
+  "first_name": "Oliver",
+  "last_name": "Smith",
+  "email_hash": "sha256:9165f2ed4c636e95",
+  "city": "Manchester",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 495.29,
+  "days_since_last_order": 149,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0137",
+  "first_name": "Grace",
+  "last_name": "Brown",
+  "email_hash": "sha256:1cd66b09cf0e6d2b",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 156.17,
+  "days_since_last_order": 240,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0138",
+  "first_name": "Alfie",
+  "last_name": "Roberts",
+  "email_hash": "sha256:e5a4983ba383889a",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 252.01,
+  "days_since_last_order": 90,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0139",
+  "first_name": "Evie",
+  "last_name": "Walker",
+  "email_hash": "sha256:02ed73ce92a81713",
+  "city": "Bristol",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 564.12,
+  "days_since_last_order": 155,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0140",
+  "first_name": "Ava",
+  "last_name": "Davies",
+  "email_hash": "sha256:fd247c11bf6b8cdf",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1203.38,
+  "days_since_last_order": 245,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0141",
+  "first_name": "Sophie",
+  "last_name": "Davies",
+  "email_hash": "sha256:b42a045687365a84",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0142",
+  "first_name": "Noah",
+  "last_name": "Wilson",
+  "email_hash": "sha256:85351a69dabf984e",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 111.63,
+  "days_since_last_order": 77,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0143",
+  "first_name": "Ella",
+  "last_name": "Taylor",
+  "email_hash": "sha256:6a5943ce836435e3",
+  "city": "Cardiff",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0144",
+  "first_name": "Isla",
+  "last_name": "Smith",
+  "email_hash": "sha256:58330b306c776e95",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 289.96,
+  "days_since_last_order": 297,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0145",
+  "first_name": "Jack",
+  "last_name": "Wilson",
+  "email_hash": "sha256:e42e707afe2bd987",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 143.04,
+  "days_since_last_order": 393,
+  "favourite_category": "Home",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0146",
+  "first_name": "Leo",
+  "last_name": "Roberts",
+  "email_hash": "sha256:c194f97f00e3a026",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 300.73,
+  "days_since_last_order": 66,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0147",
+  "first_name": "Grace",
+  "last_name": "Brown",
+  "email_hash": "sha256:e00da49deffa2002",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 93.7,
+  "days_since_last_order": 80,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0148",
+  "first_name": "George",
+  "last_name": "Wright",
+  "email_hash": "sha256:7249f62c08987462",
+  "city": "London",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0149",
+  "first_name": "Ava",
+  "last_name": "Patel",
+  "email_hash": "sha256:4a0d2b73fe54ee4b",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0150",
+  "first_name": "Leo",
+  "last_name": "Johnson",
+  "email_hash": "sha256:46707cd64ceda164",
+  "city": "London",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 177.71,
+  "days_since_last_order": 267,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0151",
+  "first_name": "Noah",
+  "last_name": "Evans",
+  "email_hash": "sha256:7938878a89b5aab0",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 347.21,
+  "days_since_last_order": 193,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0152",
+  "first_name": "Isla",
+  "last_name": "Green",
+  "email_hash": "sha256:d8ddbbc073253aa3",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 262.01,
+  "days_since_last_order": 332,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0153",
+  "first_name": "Isla",
+  "last_name": "Brown",
+  "email_hash": "sha256:c2fe8954cdfd9531",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0154",
+  "first_name": "George",
+  "last_name": "Walker",
+  "email_hash": "sha256:c11bd1c4ffe3f366",
+  "city": "Cardiff",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 169.95,
+  "days_since_last_order": 380,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0155",
+  "first_name": "Arthur",
+  "last_name": "Williams",
+  "email_hash": "sha256:8347f1da5c11ab6d",
+  "city": "Cardiff",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 186.29,
+  "days_since_last_order": 184,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0156",
+  "first_name": "Ava",
+  "last_name": "Smith",
+  "email_hash": "sha256:8da5d39b42c21797",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 255.64,
+  "days_since_last_order": 380,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0157",
+  "first_name": "Oscar",
+  "last_name": "Davies",
+  "email_hash": "sha256:bb96f6022b115c36",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 387.27,
+  "days_since_last_order": 329,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0158",
+  "first_name": "Sophie",
+  "last_name": "Smith",
+  "email_hash": "sha256:d8c128e7d6cd3155",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0159",
+  "first_name": "Ella",
+  "last_name": "Wilson",
+  "email_hash": "sha256:9e2a73240f79a8a7",
+  "city": "Cardiff",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 21.46,
+  "days_since_last_order": 259,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0160",
+  "first_name": "Jack",
+  "last_name": "Evans",
+  "email_hash": "sha256:e8e6e840f090f5a0",
+  "city": "Birmingham",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 171.59,
+  "days_since_last_order": 258,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0161",
+  "first_name": "Ella",
+  "last_name": "Wright",
+  "email_hash": "sha256:fd7fe9733e42df5b",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 225.96,
+  "days_since_last_order": 208,
+  "favourite_category": "Footwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0162",
+  "first_name": "Oscar",
+  "last_name": "Roberts",
+  "email_hash": "sha256:a518a4186f14b3f6",
+  "city": "Milton Keynes",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 430.84,
+  "days_since_last_order": 43,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0163",
+  "first_name": "Isla",
+  "last_name": "Khan",
+  "email_hash": "sha256:47c68688ecf32053",
+  "city": "London",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0164",
+  "first_name": "Theo",
+  "last_name": "Wilson",
+  "email_hash": "sha256:c16f9bcc6243bed7",
+  "city": "Birmingham",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 457.41,
+  "days_since_last_order": 200,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0165",
+  "first_name": "Freya",
+  "last_name": "Wright",
+  "email_hash": "sha256:9d264599c4dd8df5",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0166",
+  "first_name": "Lily",
+  "last_name": "Jones",
+  "email_hash": "sha256:9e5d9c7ac5acc354",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 238.27,
+  "days_since_last_order": 300,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0167",
+  "first_name": "Harry",
+  "last_name": "Evans",
+  "email_hash": "sha256:1a2bd69c450f69ee",
+  "city": "Birmingham",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 283.23,
+  "days_since_last_order": 228,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0168",
+  "first_name": "Harry",
+  "last_name": "Patel",
+  "email_hash": "sha256:98d00c2c17d30f32",
+  "city": "Milton Keynes",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0169",
+  "first_name": "Grace",
+  "last_name": "Johnson",
+  "email_hash": "sha256:7bf695524cbc9044",
+  "city": "Manchester",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 820.32,
+  "days_since_last_order": 223,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0170",
+  "first_name": "Ella",
+  "last_name": "Wilson",
+  "email_hash": "sha256:d0c300186e3cdd4f",
+  "city": "Birmingham",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 618.71,
+  "days_since_last_order": 169,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0171",
+  "first_name": "Leo",
+  "last_name": "Wilson",
+  "email_hash": "sha256:47c1c01760452909",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 471.38,
+  "days_since_last_order": 295,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0172",
+  "first_name": "Oscar",
+  "last_name": "Taylor",
+  "email_hash": "sha256:4d8670bda2224f96",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 1019.63,
+  "days_since_last_order": 345,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0173",
+  "first_name": "Theo",
+  "last_name": "Wright",
+  "email_hash": "sha256:ea163354a35fc9c1",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 658.37,
+  "days_since_last_order": 185,
+  "favourite_category": "Home",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0174",
+  "first_name": "Grace",
+  "last_name": "Brown",
+  "email_hash": "sha256:bf31c29f82bbad84",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 432.09,
+  "days_since_last_order": 51,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0175",
+  "first_name": "Oscar",
+  "last_name": "Jones",
+  "email_hash": "sha256:6a7d5d964ba17233",
+  "city": "Manchester",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0176",
+  "first_name": "Oscar",
+  "last_name": "Jones",
+  "email_hash": "sha256:b8d49848702ba49f",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 103.38,
+  "days_since_last_order": 179,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0177",
+  "first_name": "Noah",
+  "last_name": "Green",
+  "email_hash": "sha256:bd90b81afbe0e6b8",
+  "city": "Leeds",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0178",
+  "first_name": "Alfie",
+  "last_name": "Green",
+  "email_hash": "sha256:7317591a3283daa4",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 379.05,
+  "days_since_last_order": 378,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0179",
+  "first_name": "George",
+  "last_name": "Wilson",
+  "email_hash": "sha256:d873dad95a1baf0e",
+  "city": "Cardiff",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 895.29,
+  "days_since_last_order": 301,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0180",
+  "first_name": "Arthur",
+  "last_name": "Jones",
+  "email_hash": "sha256:5f90fc872edc017e",
+  "city": "Birmingham",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 70.11,
+  "days_since_last_order": 123,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0181",
+  "first_name": "Amelia",
+  "last_name": "Davies",
+  "email_hash": "sha256:31f3f0c022f3f068",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 9,
+  "lifetime_value_gbp": 874.82,
+  "days_since_last_order": 184,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0182",
+  "first_name": "Evie",
+  "last_name": "Smith",
+  "email_hash": "sha256:c2d49b56cbbed980",
+  "city": "Leeds",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0183",
+  "first_name": "Oliver",
+  "last_name": "Evans",
+  "email_hash": "sha256:70fd6672b80f16c5",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 558.78,
+  "days_since_last_order": 388,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0184",
+  "first_name": "Ella",
+  "last_name": "Williams",
+  "email_hash": "sha256:dcb91d5f593c572b",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": false,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0185",
+  "first_name": "Ava",
+  "last_name": "Evans",
+  "email_hash": "sha256:d0437e4c34e50699",
+  "city": "Leeds",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 363.92,
+  "days_since_last_order": 316,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0186",
+  "first_name": "George",
+  "last_name": "Taylor",
+  "email_hash": "sha256:c0062b5bf67839b2",
+  "city": "Glasgow",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 129.07,
+  "days_since_last_order": 264,
+  "favourite_category": "Outerwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0187",
+  "first_name": "Ava",
+  "last_name": "Wright",
+  "email_hash": "sha256:44caa5a2a1e518a2",
+  "city": "Glasgow",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 422.59,
+  "days_since_last_order": 251,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0188",
+  "first_name": "Oscar",
+  "last_name": "Wilson",
+  "email_hash": "sha256:00a2136794fb09f0",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 2,
+  "lifetime_value_gbp": 291.52,
+  "days_since_last_order": 233,
+  "favourite_category": "Home",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0189",
+  "first_name": "Evie",
+  "last_name": "Taylor",
+  "email_hash": "sha256:da385db590eeb067",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": false,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 388.16,
+  "days_since_last_order": 281,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0190",
+  "first_name": "Jack",
+  "last_name": "Brown",
+  "email_hash": "sha256:b0478ea4fee5ce69",
+  "city": "Birmingham",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 90.61,
+  "days_since_last_order": 1,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0191",
+  "first_name": "Arthur",
+  "last_name": "Walker",
+  "email_hash": "sha256:c156e501b30e96e8",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 3,
+  "lifetime_value_gbp": 278.43,
+  "days_since_last_order": 321,
+  "favourite_category": "Activewear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0192",
+  "first_name": "Amelia",
+  "last_name": "Smith",
+  "email_hash": "sha256:57f479b5b212a6ee",
+  "city": "Manchester",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 103.11,
+  "days_since_last_order": 228,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0193",
+  "first_name": "George",
+  "last_name": "Wilson",
+  "email_hash": "sha256:e1887eaf5e1885c3",
+  "city": "Bristol",
+  "loyalty_tier": "Bronze",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0194",
+  "first_name": "Amelia",
+  "last_name": "Wright",
+  "email_hash": "sha256:2a038ad4a667b982",
+  "city": "Cardiff",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 1,
+  "lifetime_value_gbp": 30.95,
+  "days_since_last_order": 289,
+  "favourite_category": "Activewear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0195",
+  "first_name": "Freya",
+  "last_name": "Evans",
+  "email_hash": "sha256:3f6eed9d23cbe943",
+  "city": "Bristol",
+  "loyalty_tier": "None",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 563.71,
+  "days_since_last_order": 220,
+  "favourite_category": "Accessories",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0196",
+  "first_name": "Arthur",
+  "last_name": "Brown",
+  "email_hash": "sha256:9b5f8f39848b34f0",
+  "city": "Leeds",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": false
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0197",
+  "first_name": "Freya",
+  "last_name": "Taylor",
+  "email_hash": "sha256:dc5e4e786307d4d1",
+  "city": "Glasgow",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": true,
+   "ads_personalisation": true
+  },
+  "orders": 6,
+  "lifetime_value_gbp": 477.9,
+  "days_since_last_order": 185,
+  "favourite_category": "Footwear",
+  "has_open_basket": true
+ },
+ {
+  "customer_id": "C0198",
+  "first_name": "Amelia",
+  "last_name": "Williams",
+  "email_hash": "sha256:0a3217d2373aedf8",
+  "city": "London",
+  "loyalty_tier": "Gold",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 0,
+  "lifetime_value_gbp": 0,
+  "days_since_last_order": null,
+  "favourite_category": null,
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0199",
+  "first_name": "Isla",
+  "last_name": "Patel",
+  "email_hash": "sha256:3404c02aebc1bb52",
+  "city": "Birmingham",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": false
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 322.0,
+  "days_since_last_order": 159,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ },
+ {
+  "customer_id": "C0200",
+  "first_name": "George",
+  "last_name": "Davies",
+  "email_hash": "sha256:9bdc70d19cbf7b8c",
+  "city": "London",
+  "loyalty_tier": "Silver",
+  "consent": {
+   "email": true,
+   "sms": false,
+   "ads_personalisation": true
+  },
+  "orders": 4,
+  "lifetime_value_gbp": 355.29,
+  "days_since_last_order": 223,
+  "favourite_category": "Footwear",
+  "has_open_basket": false
+ }
+]

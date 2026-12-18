@@ -1,0 +1,67 @@
+# Solutions Architect Skills Labs
+
+**Hands-on refresher labs, demos and interview Q&A covering a 15-year martech / customer-experience Solutions Architect toolkit**: CDP, analytics and tagging, experimentation, commerce, messaging, CRM, advertising signals, observability, cloud and AI agents (MCP).
+
+Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson Marketing / Acoustic, RapidSpike).
+
+> Everything here uses **synthetic or public data**, sandbox/free-tier accounts, and no customer information. Vendor names are used descriptively; this repo isn't affiliated with any vendor.
+
+---
+
+## Start here
+| | |
+|---|---|
+| 🗺️ **[ARCHITECTURE.md](ARCHITECTURE.md)** | Reference architecture of a composable CX stack + 10 demo stories |
+| 📅 **[ROADMAP.md](ROADMAP.md)** | 12-week build plan, ordered by interview value |
+| 🔄 **[VENDOR-STATUS.md](VENDOR-STATUS.md)** | 2024–2026 rebrands, acquisitions and sunsets (Adobe CX Enterprise, Data 360, SitecoreAI…) |
+| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,485 Q&As** (138 vendors × 10, plus 21 recommended additions × 5) ready to import to Anki/Quizlet |
+
+## Runnable demos
+| Demo | What it proves | Status |
+|---|---|---|
+| [`demos/martech-mcp-server`](demos/martech-mcp-server) | MCP server design: task-shaped tools, read-only default, human approval, consent-aware, privacy-safe; stdio + Streamable HTTP; 8 tests | ✅ Built |
+| [`demos/datalayer-consent-demo`](demos/datalayer-consent-demo) | GA4 e-commerce data layer, Consent Mode v2 sequencing, transaction_id + event_id dedupe, hashed PII gated by consent | ✅ Built |
+| `demos/composable-cdp-abandoned-basket` | Segment → BigQuery → dbt → Hightouch → Klaviyo | 📝 Spec in `skills/03` |
+| `demos/headless-commerce-journey` | Shopify Storefront API + webhooks + Playwright synthetic → Datadog | 📝 Spec in `skills/07` |
+| `demos/checkout-reliability-observability` | Synthetic + RUM + OTel + SLO → PagerDuty/Slack → ServiceNow; Datadog MCP | 📝 Spec in `skills/10` |
+| `demos/propensity-model-to-activation` | XGBoost/MLflow on Databricks Free Edition → audience activation | 📝 Spec in `skills/13` |
+| …plus ~12 more lab specs | See each skills file's "Category lab" | 📝 |
+
+## Skills guides (refresh bullets · lab · GitHub demo · top-10 Q&A per vendor)
+| # | Category | Vendors / skills |
+|---|---|---|
+| 01 | [CMS](skills/01-cms.md) | Optimizely, AEM, Contentful, Sitecore (SitecoreAI), WordPress, Drupal, Joomla, Storyblok |
+| 02 | [Experimentation](skills/02-experimentation.md) | Optimizely, Adobe Target, VWO, AB Tasty, Maxymiser (legacy) |
+| 03 | [CDP & data](skills/03-cdp-data.md) | AEP/RTCDP, Segment, Hightouch, Data 360, Tealium, mParticle, Bloomreach, Treasure Data, Amperity, Optimove |
+| 04 | [Analytics & tagging](skills/04-analytics-tagging.md) | Adobe Analytics, CJA, GA4, Amplitude, Mixpanel, Heap, FullStory, Chartbeat, Conviva, AEP Tags, Tealium iQ, GTM, Ensighten, Commanders Act, Qubit Opentag |
+| 05 | [Advertising & measurement](skills/05-advertising-measurement.md) | Meta (Ads Manager, Pixel, CAPI, catalogues), Google Ads, Enhanced Conversions, Merchant Center, Consent Mode v2, Google Ads API, Microsoft Ads |
+| 06 | [BI](skills/06-bi.md) | Looker, Power BI, Tableau, QlikView |
+| 07 | [Commerce](skills/07-commerce.md) | Adobe Commerce, Shopify, BigCommerce, WooCommerce, SFCC, HCL Commerce |
+| 08 | [CRM](skills/08-crm.md) | Salesforce, HubSpot, Dynamics 365, SugarCRM, Creatio, Insightly |
+| 09 | [Engagement & messaging](skills/09-engagement-messaging.md) | Attentive, Braze, Twilio, Klaviyo, Mailchimp, Adobe Campaign, AJO, Marketo, Zendesk, ServiceNow |
+| 10 | [Monitoring & observability](skills/10-monitoring-observability.md) | RapidSpike, Datadog, New Relic, Dynatrace, mPulse, PagerDuty, Opsgenie, Slack/Teams webhooks |
+| 11 | [Development](skills/11-development.md) | Django, Flask, FastAPI, Node.js, React, Next.js, jQuery, HTML5, CSS3, Tailwind, Bootstrap, PHP, ASP.NET, GitHub, Cursor |
+| 12 | [Data & cloud](skills/12-data-cloud.md) | AWS, Azure, GCP, IBM Cloud |
+| 13 | [AI & ML (CV)](skills/13-ai-ml-cv.md) | TensorFlow, PyTorch, scikit-learn, Keras, XGBoost, Databricks, OpenAI, UiPath |
+| 14 | [**New AI skills**](skills/14-ai-mcp-llm-new.md) | MCP, LLM APIs, prompt/context engineering, RAG, agents, evals, AI governance, low-code agents, agentic commerce |
+| 15 | [Delivery & productivity](skills/15-delivery-productivity.md) | PRINCE2, Agile, Scrum, Waterfall, Jira, Workfront, Confluence, Monday, ClickUp, Trello, Airtable, M365, Copilot, Teams, Slack |
+| 16 | [SEO & social](skills/16-seo-social.md) | Semrush, Ahrefs, Screaming Frog, Sprinklr, Brandwatch, Meltwater |
+| 17 | [**Recommended additions**](skills/17-recommended-additions.md) | TypeScript, GraphQL, Snowflake, dbt, Docker, Terraform, Kafka, OTel, Playwright, CMPs/TCF, clean rooms, retail media, CIAM, Stripe, edge, Contentsquare, Fivetran/RudderStack, Claude platform, cloud agent platforms, C4/Mermaid, cloud cert |
+
+*Scope note: core SQL, Python, JavaScript and REST API skills are covered in separate labs, so they're deliberately not repeated here.*
+
+## Repo layout
+```
+├── ARCHITECTURE.md      reference architecture + demo stories
+├── ROADMAP.md           12-week plan
+├── VENDOR-STATUS.md     rebrands / sunsets with sources
+├── qa-flashcards.csv    all Q&As for spaced repetition
+├── skills/              17 category guides
+├── demos/               runnable demos (+ specs to build)
+├── docs/                legacy migration playbooks
+├── templates/           lab README template
+└── .github/workflows/   CI (tests for demos)
+```
+
+## Licence
+MIT for code. Written content © Phil Carpenter, shared under CC BY 4.0.

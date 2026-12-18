@@ -1,0 +1,90 @@
+[
+ {
+  "campaign_id": "CMP001",
+  "name": "Welcome series",
+  "channel": "email",
+  "sent": 2743,
+  "delivered": 2626,
+  "clicks": 226,
+  "conversions": 17,
+  "revenue_gbp": 1430.54,
+  "holdout_conversion_rate": 0.0046
+ },
+ {
+  "campaign_id": "CMP002",
+  "name": "Basket abandon",
+  "channel": "email",
+  "sent": 12942,
+  "delivered": 12511,
+  "clicks": 875,
+  "conversions": 95,
+  "revenue_gbp": 7756.45,
+  "holdout_conversion_rate": 0.0016
+ },
+ {
+  "campaign_id": "CMP003",
+  "name": "Basket abandon SMS",
+  "channel": "sms",
+  "sent": 3923,
+  "delivered": 3785,
+  "clicks": 265,
+  "conversions": 20,
+  "revenue_gbp": 1162.95,
+  "holdout_conversion_rate": 0.0059
+ },
+ {
+  "campaign_id": "CMP004",
+  "name": "Winter sale",
+  "channel": "email",
+  "sent": 7050,
+  "delivered": 6854,
+  "clicks": 348,
+  "conversions": 12,
+  "revenue_gbp": 1055.62,
+  "holdout_conversion_rate": 0.0018
+ },
+ {
+  "campaign_id": "CMP005",
+  "name": "Winter sale",
+  "channel": "sms",
+  "sent": 12309,
+  "delivered": 11834,
+  "clicks": 288,
+  "conversions": 23,
+  "revenue_gbp": 1866.2,
+  "holdout_conversion_rate": 0.0021
+ },
+ {
+  "campaign_id": "CMP006",
+  "name": "Back in stock",
+  "channel": "push",
+  "sent": 35346,
+  "delivered": 33582,
+  "clicks": 2642,
+  "conversions": 82,
+  "revenue_gbp": 3878.52,
+  "holdout_conversion_rate": 0.0028
+ },
+ {
+  "campaign_id": "CMP007",
+  "name": "Winback 90d",
+  "channel": "email",
+  "sent": 11835,
+  "delivered": 11338,
+  "clicks": 984,
+  "conversions": 32,
+  "revenue_gbp": 2724.98,
+  "holdout_conversion_rate": 0.0046
+ },
+ {
+  "campaign_id": "CMP008",
+  "name": "VIP early access",
+  "channel": "sms",
+  "sent": 29483,
+  "delivered": 28306,
+  "clicks": 1266,
+  "conversions": 142,
+  "revenue_gbp": 8661.54,
+  "holdout_conversion_rate": 0.0051
+ }
+]
