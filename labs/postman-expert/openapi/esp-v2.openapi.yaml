@@ -1,0 +1,417 @@
+openapi: 3.1.0
+info:
+  title: ESP Lab API v2
+  version: 2.0.0
+  summary: Audiences and exports for the ESP Lab (synthetic data only).
+  description: |
+    Design-first contract for the Postman expert lab. The local mock in
+    `labs/shared/mock_api/v2.py` implements it, the Postman collection's contract tests
+    validate responses against the schemas below, and `tests/test_contract.py` checks the
+    same schemas from Python. Errors use RFC 9457 problem details.
+  contact:
+    name: SA Skills Labs
+    url: https://github.com/philcfoto/sa-skills-labs
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:8080
+    description: Local mock API
+tags:
+  - name: auth
+    description: OAuth 2.0 client credentials
+  - name: audiences
+    description: Rule-based audiences built from ESP contacts, orders and consent
+  - name: exports
+    description: Asynchronous audience exports
+security:
+  - oauth2: []
+paths:
+  /oauth/token:
+    post:
+      tags: [auth]
+      operationId: createToken
+      summary: Get an access token (client credentials)
+      description: Form-encoded client credentials grant. Tokens are short-lived; cache and refresh them.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [grant_type]
+              properties:
+                grant_type: { type: string, const: client_credentials }
+                client_id: { type: string }
+                client_secret: { type: string }
+                scope: { type: string, examples: ["audiences:read audiences:write"] }
+      responses:
+        "200":
+          description: Token issued
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Token" }
+        "400":
+          description: Unsupported grant type or invalid scope (RFC 6749 §5.2)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+        "401":
+          description: Invalid client credentials
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OAuthError" }
+  /v2/audiences:
+    get:
+      tags: [audiences]
+      operationId: listAudiences
+      summary: List audiences (cursor pagination)
+      security: [{ oauth2: ["audiences:read"] }]
+      parameters:
+        - { name: brand_id, in: query, schema: { type: integer } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: A page of audiences
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AudienceList" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+    post:
+      tags: [audiences]
+      operationId: createAudience
+      summary: Create an audience
+      security: [{ oauth2: ["audiences:write"] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AudienceCreate" }
+            examples:
+              gbEmailBuyers:
+                summary: GB repeat buyers opted in to email
+                value: { name: GB email buyers, brand_id: 1, rules: { countries: [GB], min_orders: 1, consent_channel: email } }
+      responses:
+        "201":
+          description: Created
+          headers:
+            Location: { $ref: "#/components/headers/Location" }
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Audience" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+  /v2/audiences/{audienceId}:
+    parameters:
+      - $ref: "#/components/parameters/AudienceId"
+    get:
+      tags: [audiences]
+      operationId: getAudience
+      summary: Get an audience (supports conditional GET)
+      security: [{ oauth2: ["audiences:read"] }]
+      parameters:
+        - { name: If-None-Match, in: header, schema: { type: string } }
+      responses:
+        "200":
+          description: The audience
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Audience" }
+        "304":
+          description: Not modified since the ETag you sent
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [audiences]
+      operationId: updateAudience
+      summary: Update an audience with JSON Merge Patch (optimistic concurrency)
+      security: [{ oauth2: ["audiences:write"] }]
+      parameters:
+        - { name: If-Match, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: { $ref: "#/components/schemas/AudiencePatch" }
+      responses:
+        "200":
+          description: Updated
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Audience" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "412": { $ref: "#/components/responses/PreconditionFailed" }
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+        "428": { $ref: "#/components/responses/PreconditionRequired" }
+    delete:
+      tags: [audiences]
+      operationId: deleteAudience
+      summary: Delete an audience
+      security: [{ oauth2: ["audiences:write"] }]
+      responses:
+        "204": { description: Deleted }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /v2/exports:
+    post:
+      tags: [exports]
+      operationId: createExport
+      summary: Start an asynchronous export
+      security: [{ oauth2: ["exports:run"] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExportCreate" }
+      responses:
+        "202":
+          description: Accepted; poll the Location
+          headers:
+            Location: { $ref: "#/components/headers/Location" }
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Export" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationFailed" }
+  /v2/exports/{exportId}:
+    parameters:
+      - $ref: "#/components/parameters/ExportId"
+    get:
+      tags: [exports]
+      operationId: getExport
+      summary: Poll an export
+      security: [{ oauth2: ["exports:run"] }]
+      responses:
+        "200":
+          description: Current status; Retry-After is present until the job finishes
+          headers:
+            Retry-After: { $ref: "#/components/headers/RetryAfter" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Export" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /v2/exports/{exportId}/download:
+    parameters:
+      - $ref: "#/components/parameters/ExportId"
+    get:
+      tags: [exports]
+      operationId: downloadExport
+      summary: Download a finished export
+      security: [{ oauth2: ["exports:run"] }]
+      responses:
+        "200":
+          description: NDJSON or CSV rows with hashed emails only
+          content:
+            application/x-ndjson:
+              schema: { type: string }
+            text/csv:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: Client credentials. Lab clients are lab-client/lab-secret and readonly-client/readonly-secret.
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes:
+            audiences:read: Read audiences
+            audiences:write: Create, update and delete audiences
+            exports:run: Start, poll and download exports
+  parameters:
+    AudienceId:
+      name: audienceId
+      in: path
+      required: true
+      schema: { type: string, pattern: "^aud_[0-9]{5}$" }
+    ExportId:
+      name: exportId
+      in: path
+      required: true
+      schema: { type: string, pattern: "^exp_[0-9]{5}$" }
+  headers:
+    Location:
+      description: URL of the created resource
+      schema: { type: string }
+    ETag:
+      description: Strong entity tag; send it back in If-None-Match or If-Match
+      schema: { type: string }
+    RetryAfter:
+      description: Seconds to wait before polling again
+      schema: { type: integer }
+  responses:
+    BadRequest:
+      description: Malformed JSON
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Unauthorized:
+      description: Missing, invalid or expired token
+      headers:
+        WWW-Authenticate: { schema: { type: string } }
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Forbidden:
+      description: Token lacks the required scope
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    NotFound:
+      description: No such resource
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    Conflict:
+      description: Duplicate name, or export not finished
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    PreconditionFailed:
+      description: If-Match doesn't match the current ETag
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    PreconditionRequired:
+      description: If-Match header missing
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    UnsupportedMediaType:
+      description: PATCH must use application/merge-patch+json
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+    ValidationFailed:
+      description: Request body or query failed validation
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/ValidationProblem" }
+  schemas:
+    Token:
+      type: object
+      required: [access_token, token_type, expires_in, scope]
+      properties:
+        access_token: { type: string, minLength: 10 }
+        token_type: { type: string, const: Bearer }
+        expires_in: { type: integer, minimum: 1 }
+        scope: { type: string }
+    OAuthError:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string, enum: [invalid_request, invalid_client, invalid_grant, unsupported_grant_type, invalid_scope] }
+        error_description: { type: string }
+    Rules:
+      type: object
+      additionalProperties: false
+      properties:
+        countries:
+          type: array
+          items: { type: string, enum: [GB, IE, FR, DE, NL, US] }
+        min_orders: { type: integer, minimum: 0, maximum: 100 }
+        consent_channel: { type: string, enum: [email, sms] }
+    AudienceCreate:
+      type: object
+      required: [name, brand_id]
+      additionalProperties: false
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        brand_id: { type: integer, minimum: 1 }
+        description: { type: [string, "null"] }
+        rules: { $ref: "#/components/schemas/Rules" }
+    AudiencePatch:
+      type: object
+      additionalProperties: false
+      description: JSON Merge Patch (RFC 7396). null removes a field. brand_id is immutable.
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        description: { type: [string, "null"] }
+        rules: { $ref: "#/components/schemas/Rules" }
+    Audience:
+      type: object
+      required: [id, name, brand_id, description, rules, size, created_at, updated_at]
+      additionalProperties: false
+      properties:
+        id: { type: string, pattern: "^aud_[0-9]{5}$" }
+        name: { type: string }
+        brand_id: { type: integer }
+        description: { type: [string, "null"] }
+        rules: { $ref: "#/components/schemas/Rules" }
+        size: { type: integer, minimum: 0, description: Matching contacts at the time of the last write }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    AudienceList:
+      type: object
+      required: [data, has_more, next_cursor]
+      additionalProperties: false
+      properties:
+        data:
+          type: array
+          items: { $ref: "#/components/schemas/Audience" }
+        has_more: { type: boolean }
+        next_cursor: { type: [string, "null"] }
+    ExportCreate:
+      type: object
+      required: [audience_id]
+      properties:
+        audience_id: { type: string }
+        format: { type: string, enum: [ndjson, csv], default: ndjson }
+    Export:
+      type: object
+      required: [id, audience_id, format, status, created_at]
+      additionalProperties: false
+      properties:
+        id: { type: string, pattern: "^exp_[0-9]{5}$" }
+        audience_id: { type: string }
+        format: { type: string, enum: [ndjson, csv] }
+        status: { type: string, enum: [queued, running, succeeded, failed] }
+        created_at: { type: string, format: date-time }
+        completed_at: { type: string, format: date-time }
+        row_count: { type: integer, minimum: 0 }
+        download_url: { type: string }
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      required: [type, title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        detail: { type: string }
+        instance: { type: string }
+    ValidationProblem:
+      allOf:
+        - $ref: "#/components/schemas/Problem"
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: array
+              minItems: 1
+              items:
+                type: object
+                required: [pointer, detail]
+                properties:
+                  pointer: { type: string, description: JSON Pointer to the bad field }
+                  detail: { type: string }

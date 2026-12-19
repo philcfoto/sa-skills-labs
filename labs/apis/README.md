@@ -1,5 +1,7 @@
 # API Lab: integration patterns in Postman
 
+> Ready for more? The **[Postman expert lab](../postman-expert)** adds OAuth 2.0, contract tests generated from OpenAPI, ETags and merge-patch, async polling loops, data-driven runs, Spectral governance and Postman CLI in CI.
+
 One Postman collection (**24 requests, 6 folders**) covering what Solutions Architects are asked about in every integration conversation. Folders 01, 02, 03 and 05 run against the local **mock API**, so they work with no accounts and run in CI with Newman. Folders 04 and 06 call live public APIs.
 
 | Folder | Requests | What it teaches |

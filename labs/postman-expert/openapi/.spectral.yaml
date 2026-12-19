@@ -1,0 +1,60 @@
+# API governance ruleset (Spectral). Postman's API governance also runs Spectral rules,
+# so the same file works in CI here and as a custom ruleset in Postman.
+extends: ["spectral:oas"]
+rules:
+  # house style
+  operation-operationId: error
+  operation-description: off
+  operation-tag-defined: error
+  oas3-api-servers: error
+
+  paths-kebab-or-snake:
+    description: Path segments are lower case (snake or kebab), apart from {params}.
+    severity: error
+    given: $.paths[*]~
+    then:
+      function: pattern
+      functionOptions:
+        match: "^(/([a-z0-9_-]+|\\{[a-zA-Z]+\\}))+$"
+
+  versioned-paths:
+    description: Resource paths start with a major version (/v2/...); /oauth is exempt.
+    severity: warn
+    given: $.paths[*]~
+    then:
+      function: pattern
+      functionOptions:
+        match: "^/(v[0-9]+|oauth)/"
+
+  errors-are-problem-json:
+    description: 4xx/5xx responses on /v2 use application/problem+json (RFC 9457).
+    severity: error
+    given: $.components.responses[*].content
+    then:
+      field: application/problem+json
+      function: truthy
+
+  operations-declare-401:
+    description: Secured operations document 401.
+    severity: error
+    given: $.paths[?(@property.startsWith('/v2'))][get,post,patch,delete].responses
+    then:
+      field: "401"
+      function: truthy
+
+  post-create-returns-location:
+    description: 201 and 202 responses return a Location header.
+    severity: error
+    given: $.paths[*][post].responses[?(@property == '201' || @property == '202')].headers
+    then:
+      field: Location
+      function: truthy
+
+  no-secrets-in-examples:
+    description: Examples must not contain live-looking secrets.
+    severity: error
+    given: $..examples..*
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "(sk_live_|AKIA[0-9A-Z]{16}|xox[bp]-)"

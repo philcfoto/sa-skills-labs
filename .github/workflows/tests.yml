@@ -83,3 +83,76 @@ jobs:
       - name: Demo scripts run cleanly
         run: |
           for f in openrtb uid2 gmp amazon_ads tiktok cleanroom; do python labs/adtech/src/$f.py > /dev/null; done
+
+  postman-expert:
+    runs-on: ubuntu-latest
+    env:
+      POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+      POSTMAN_WORKSPACE_ID: ${{ secrets.POSTMAN_WORKSPACE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r labs/postman-expert/requirements.txt
+      - name: API governance (Spectral lint of the OpenAPI contract)
+        run: npx --yes @stoplight/spectral-cli@6 lint labs/postman-expert/openapi/esp-v2.openapi.yaml --ruleset labs/postman-expert/openapi/.spectral.yaml --fail-severity warn
+      - name: Generated collection is current (spec → collection, coverage gate)
+        run: python labs/postman-expert/scripts/build_collection.py --check
+      - name: Contract + Postman API sync tests (pytest)
+        run: pytest labs/postman-expert -q
+      - name: Start mock API
+        run: |
+          uvicorn labs.shared.mock_api.app:app --port 8080 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8080/health && break; sleep 1; done
+      - name: Newman, full collection (JUnit + HTML reports)
+        run: >
+          npx --yes -p newman@6 -p newman-reporter-htmlextra newman run
+          labs/postman-expert/postman/postman-expert.postman_collection.json
+          -e labs/postman-expert/postman/local.postman_environment.json
+          --reporters cli,junit,htmlextra
+          --reporter-junit-export reports/newman-junit.xml
+          --reporter-htmlextra-export reports/newman-report.html
+      - name: Newman, data-driven folder (8 CSV rows)
+        run: >
+          npx --yes newman@6 run labs/postman-expert/postman/postman-expert.postman_collection.json
+          -e labs/postman-expert/postman/local.postman_environment.json
+          --folder "05 Data-driven (run with -d data/audiences.csv)"
+          -d labs/postman-expert/data/audiences.csv
+      - name: OpenAPI → Postman collection (openapi-to-postmanv2)
+        run: npx --yes -p openapi-to-postmanv2 openapi2postmanv2 -s labs/postman-expert/openapi/esp-v2.openapi.yaml -o reports/generated-from-openapi.postman_collection.json -p -O folderStrategy=Tags
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postman-expert-reports
+          path: reports/
+      - name: Publish to a Postman workspace (main only, when secrets are configured)
+        if: github.ref == 'refs/heads/main' && env.POSTMAN_API_KEY != ''
+        run: python labs/postman-expert/scripts/postman_sync.py --apply
+
+  postman-cli:
+    # Postman's recommended runner. Runs the same local collection file; no login is needed
+    # for local runs (results just aren't uploaded). Non-blocking because it downloads the
+    # installer from Postman at run time.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r labs/postman-expert/requirements.txt
+      - name: Install Postman CLI
+        run: curl -o- "https://dl-cli.pstmn.io/install/linux64.sh" | sh
+      - name: Start mock API
+        run: |
+          uvicorn labs.shared.mock_api.app:app --port 8080 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8080/health && break; sleep 1; done
+      - name: postman collection run
+        run: >
+          postman collection run labs/postman-expert/postman/postman-expert.postman_collection.json
+          -e labs/postman-expert/postman/local.postman_environment.json
+          --reporters cli,junit

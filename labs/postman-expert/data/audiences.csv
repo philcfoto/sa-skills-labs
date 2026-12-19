@@ -1,0 +1,9 @@
+case,name,brand_id,countries,min_orders,consent_channel,expected_status,expected_pointer
+valid: GB+IE email buyers,Data GB IE email,2,GB|IE,1,email,201,
+valid: all countries sms,Data all sms,3,,,sms,201,
+valid: high-value repeat buyers,Data VIP,4,GB,3,,201,
+invalid: unknown country,Data bad country,2,GB|XX,,,422,/rules/countries
+invalid: negative min_orders,Data negative,2,,-1,,422,/rules/min_orders
+invalid: unknown brand,Data unknown brand,99,,,,422,/brand_id
+invalid: bad channel,Data bad channel,2,,,push,422,/rules/consent_channel
+conflict: duplicate of row 1,Data GB IE email,2,GB|IE,1,email,409,
