@@ -84,6 +84,38 @@ jobs:
         run: |
           for f in openrtb uid2 gmp amazon_ads tiktok cleanroom; do python labs/adtech/src/$f.py > /dev/null; done
 
+  databricks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: labs/databricks/requirements.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Cache Delta Lake jars (Ivy)
+        uses: actions/cache@v4
+        with:
+          path: ~/.ivy2.5.2
+          key: ivy-delta-${{ hashFiles('labs/databricks/requirements.txt') }}
+      - run: pip install -r labs/databricks/requirements.txt
+      - name: Databricks lab (Spark + Delta medallion, MERGE/SCD2, UC policies, pipeline rules, MLflow, REST clients)
+        run: pytest labs/databricks -q
+      - name: JavaScript Statement Execution API client
+        working-directory: labs/databricks/js
+        run: npm test
+      - name: Demo scripts run cleanly
+        run: |
+          python labs/databricks/src/governance.py > /dev/null
+          (cd labs/databricks/src && python dbx_rest.py > /dev/null)
+
   postman-expert:
     runs-on: ubuntu-latest
     env:

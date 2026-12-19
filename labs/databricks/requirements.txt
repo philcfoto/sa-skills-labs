@@ -1,0 +1,12 @@
+# Local run of the Databricks lab: open-source Spark + Delta Lake (the same engine and table format Databricks runs)
+pyspark==4.1.1
+delta-spark==4.1.0
+scikit-learn>=1.5
+pandas>=2.2
+mlflow-skinny>=3.0
+duckdb>=1.1
+fastapi>=0.115
+httpx>=0.27
+uvicorn>=0.30
+requests>=2.32
+pytest>=8

@@ -89,7 +89,7 @@ Use a public dataset (e.g. the UCI Online Retail II transactions, or synthetic d
 
 ## Databricks
 **Refresh (certified Fundamentals):** Lakehouse, Delta Lake, Unity Catalog, notebooks, SQL warehouses, Lakeflow (pipelines/jobs), **MLflow**, Mosaic AI (model serving, vector search, Agent Framework/evaluation), Genie (NL→SQL), Delta Sharing, **Free Edition** (replaced Community Edition in 2025), marketing industry solutions (CDP-on-lakehouse, Hightouch/Amperity integrations).
-**Lab:** Flagship lab in Free Edition + a Genie space over the orders table.
+**Lab:** Built: [`labs/databricks`](../labs/databricks) (medallion, Delta, Unity Catalog, pipelines, MLflow, REST clients, bundle) with a **top-20 Q&A**; finish with a Genie Agent (formerly Genie space) over the gold tables.
 **Top 10 Q&A**
 1. **What is a lakehouse?** It combines data-lake openness and scale with warehouse reliability and performance (ACID tables, governance).
 2. **Delta Lake?** An open table format adding ACID transactions, time travel and schema enforcement to Parquet.

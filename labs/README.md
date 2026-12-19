@@ -1,4 +1,4 @@
-# Core skills labs: SQL, Python, JavaScript, APIs, Postman expert, JSON, Adtech
+# Core skills labs: SQL, Python, JavaScript, APIs, Postman expert, JSON, Adtech, Databricks
 
 The first four tracks share one synthetic dataset (the **ESP Lab**: brands on Adobe Campaign, Acoustic, Dotdigital and Klaviyo, with contacts, consent, campaigns, sends, events and orders) and one local **mock API**. The same business questions therefore show up in SQL, pandas, JavaScript and Postman.
 
@@ -11,6 +11,7 @@ The first four tracks share one synthetic dataset (the **ESP Lab**: brands on Ad
 | [**Postman expert**](postman-expert/) | OpenAPI 3.1 contract (Spectral-governed) → generated collection with a coverage gate; OAuth2 client credentials with a cached token and self-healing 401; ETags, If-Match, JSON Merge Patch; RFC 9457 errors; async export polling loop; data-driven CSV; Newman + Postman CLI; Postman API publishing | Newman: 154 + 33 data-driven assertions; `pytest`: 16 tests |
 | [**JSON**](json/) | JSON Schema contracts + breaking-change detector, money / 2^53 ID / timestamp pitfalls, declarative mapping, Merge Patch vs JSON Patch, NDJSON bulk + batching, canonical JSON + HMAC, 10 jq exercises, DuckDB / SQL Server JSON queries, **top-10 SA Q&A** | `pytest`: 30 tests |
 | [**Adtech**](adtech/) | OpenRTB 2.6 request + sellers.json check + toy DSP + first-price auction + Prebid `hb_pb`; UID2 normalisation (published test vectors) and AES-GCM token envelope; CM360 Floodlight + v5 offline conversions; DV360 v4 line item checks; Amazon Ads v3 async reports + AMC SQL in DuckDB with aggregation thresholds; TikTok Events API 2.0 + dedupe + Meta/TikTok/Google fan-out; partner-encoded IDs + clean-room lift; **top-10 SA Q&A** | `pytest`: 34 tests |
+| [**Databricks**](databricks/) | The ESP data as a governed lakehouse: bronze → silver → gold on Delta with quarantine, MERGE + change data feed, consent SCD2 with point-in-time lookups, time travel/RESTORE, liquid clustering; Unity Catalog grants linter, row filter and email mask; the same rules as Spark Declarative Pipeline expectations with AUTO CDC; MLflow propensity model; Statement Execution + Jobs API clients in Python and JavaScript; bundle + Free Edition notebooks; **top-20 SA Q&A** | `pytest`: 21 tests (local Spark 4.1 + Delta 4.1); `node --test`: 8 tests |
 | [shared](shared/) | `generate_esp_data.py` (deterministic data) · `mock_api/` (FastAPI, Swagger at `/docs`; v1 API-key endpoints + v2 OAuth2 surface) | Used by all of the above |
 
 ```mermaid
@@ -19,6 +20,7 @@ flowchart LR
   CSV --> SQL[SQL Server / DuckDB<br/>30 exercises]
   CSV --> PD[pandas report]
   CSV --> M[Mock API<br/>FastAPI]
+  CSV --> DBX[Databricks lakehouse<br/>Delta · UC · MLflow]
   M --> PY[Python clients]
   M --> JS[JS clients]
   M --> PM[Postman / Newman]
@@ -34,6 +36,7 @@ pytest labs/python -q                      # Python
 (cd labs/javascript && npm test)           # JavaScript
 pip install -r labs/json/requirements.txt && pytest labs/json -q   # JSON
 pip install -r labs/adtech/requirements.txt && pytest labs/adtech -q   # Adtech
+pip install -r labs/databricks/requirements.txt && pytest labs/databricks -q && (cd labs/databricks/js && npm test)   # Databricks (needs Java 17+)
 uvicorn labs.shared.mock_api.app:app --port 8080 &
 npx newman run labs/apis/postman/sa-labs.postman_collection.json -e labs/apis/postman/mock.postman_environment.json \
   --folder "01 Mock API: fundamentals" --folder "02 Meta Conversions API" --folder "03 Google Ads click conversions" --folder "05 Financial markets (mock)"

@@ -14,10 +14,10 @@ Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson M
 | 🗺️ **[ARCHITECTURE.md](ARCHITECTURE.md)** | Reference architecture of a composable CX stack + 10 demo stories |
 | 📅 **[ROADMAP.md](ROADMAP.md)** | 12-week build plan, ordered by interview value |
 | 🔄 **[VENDOR-STATUS.md](VENDOR-STATUS.md)** | 2024–2026 rebrands, acquisitions and sunsets (Adobe CX Enterprise, Data 360, SitecoreAI…) |
-| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,605 Q&As** (146 vendors/topics × 10, 21 recommended additions × 5, plus the JSON and Adtech labs' top 10s and the Postman expert top 20) ready to import to Anki/Quizlet |
+| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,625 Q&As** (146 vendors/topics × 10, 21 recommended additions × 5, plus the JSON and Adtech labs' top 10s and the Postman expert and Databricks top 20s) ready to import to Anki/Quizlet |
 
-## Core skills labs: SQL · Python · JavaScript · APIs · Postman expert · JSON · Adtech
-The first five share one synthetic ESP dataset and a local mock API; the JSON lab covers the payload design underneath all of them, and the Adtech lab covers the programmatic and clean-room stack. All seven run in CI. See **[labs/README.md](labs/README.md)**.
+## Core skills labs: SQL · Python · JavaScript · APIs · Postman expert · JSON · Adtech · Databricks
+The first five share one synthetic ESP dataset and a local mock API; the JSON lab covers the payload design underneath all of them, and the Adtech lab covers the programmatic and clean-room stack, and the Databricks lab turns the shared dataset into a governed lakehouse. All eight run in CI. See **[labs/README.md](labs/README.md)**.
 
 | Track | Highlights | Checks |
 |---|---|---|
@@ -27,6 +27,7 @@ The first five share one synthetic ESP dataset and a local mock API; the JSON la
 | [APIs](labs/apis) | Postman collection: pagination, rate limits, idempotency, webhooks, CAPI, Google Ads, Shopify, Stripe, market data | 25 Newman assertions |
 | [**Postman expert**](labs/postman-expert) | **New:** OpenAPI 3.1 contract → generated collection with a coverage gate; OAuth2 token cache + self-healing 401; ETags, If-Match, JSON Merge Patch; problem+json; async polling loop; data-driven CSV; Spectral governance; Newman + Postman CLI in CI; Postman API publishing | 187 Newman assertions + 16 tests |
 | [JSON](labs/json) | JSON Schema contracts + breaking-change check, money/ID/timestamp pitfalls, mapping, Merge Patch vs JSON Patch, NDJSON bulk, signatures, jq, DuckDB/SQL Server JSON; **top-10 SA Q&A** | 30 tests |
+| [**Databricks**](labs/databricks) | **New:** medallion on Delta (quarantine, dedupe, RFM, consent-safe audience), MERGE + CDF, consent SCD2, time travel, liquid clustering, Unity Catalog grants/row filter/mask, Spark Declarative Pipelines with AUTO CDC, MLflow propensity model, SQL Statement Execution + Jobs API clients (Python + JS), bundle + Free Edition notebooks; **top-20 SA Q&A** | 21 tests + 8 JS tests |
 | [Adtech](labs/adtech) | **New:** OpenRTB 2.6 + Prebid buckets + toy DSP, **UID2** encrypted token API, **CM360** Floodlight + offline conversions, **DV360** v4 line items, **Amazon Ads** v3 reports + **AMC** SQL with aggregation thresholds, **TikTok** Events API + dedupe, **LiveRamp**-style partner IDs + clean-room lift; **top-10 SA Q&A** | 34 tests |
 
 ## Runnable demos
@@ -37,7 +38,7 @@ The first five share one synthetic ESP dataset and a local mock API; the JSON la
 | `demos/composable-cdp-abandoned-basket` | Segment → BigQuery → dbt → Hightouch → Klaviyo | 📝 Spec in `skills/03` |
 | `demos/headless-commerce-journey` | Shopify Storefront API + webhooks + Playwright synthetic → Datadog | 📝 Spec in `skills/07` |
 | `demos/checkout-reliability-observability` | Synthetic + RUM + OTel + SLO → PagerDuty/Slack → ServiceNow; Datadog MCP | 📝 Spec in `skills/10` |
-| `demos/propensity-model-to-activation` | XGBoost/MLflow on Databricks Free Edition → audience activation | 📝 Spec in `skills/13` |
+| `demos/propensity-model-to-activation` | MLflow on Databricks Free Edition → audience activation | ✅ Built as [labs/databricks](labs/databricks) D5 |
 | …plus ~12 more lab specs | See each skills file's "Category lab" | 📝 |
 
 ## Skills guides (refresh bullets · lab · GitHub demo · top-10 Q&A per vendor)
@@ -63,7 +64,7 @@ The first five share one synthetic ESP dataset and a local mock API; the JSON la
 | 18 | [**Adtech platforms (gap-fill)**](skills/18-adtech-platforms.md) | Programmatic foundations (OpenRTB, Prebid, sellers.json, TCF), The Trade Desk (Kokai, UID2/EUID), DV360, Campaign Manager 360, Amazon Ads, Amazon Marketing Cloud, TikTok Events API, LiveRamp |
 | 19 | [**Postman (expert track)**](skills/19-postman.md) | Postman 12 (Native Git, Collection v3, Postman CLI, Agent Mode, MCP), 10-day sprint, proof-of-expertise checklist, interoperability map, top-20 Q&A |
 
-*Core SQL, Python, JavaScript, API, Postman, JSON and adtech skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
+*Core SQL, Python, JavaScript, API, Postman, JSON, adtech and Databricks skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
 
 ## Repo layout
 ```
@@ -72,7 +73,7 @@ The first five share one synthetic ESP dataset and a local mock API; the JSON la
 ├── VENDOR-STATUS.md     rebrands / sunsets with sources
 ├── qa-flashcards.csv    all Q&As for spaced repetition
 ├── skills/              19 category guides
-├── labs/                SQL · Python · JavaScript · APIs · Postman expert · JSON · Adtech (shared data + mock API)
+├── labs/                SQL · Python · JavaScript · APIs · Postman expert · JSON · Adtech · Databricks (shared data + mock API)
 ├── demos/               runnable demos (+ specs to build)
 ├── docs/                legacy migration playbooks
 ├── templates/           lab README template

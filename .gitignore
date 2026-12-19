@@ -9,3 +9,10 @@ node_modules/
 .pytest_cache/
 labs/python/output/
 labs/sql/.env
+# Spark / Delta / MLflow local runs (Databricks lab)
+mlruns/
+mlflow.db
+spark-warehouse/
+metastore_db/
+derby.log
+.databricks/

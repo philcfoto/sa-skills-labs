@@ -1,0 +1,11 @@
+{
+  "name": "sa-databricks-js",
+  "version": "1.0.0",
+  "description": "D7: Databricks SQL Statement Execution API client for Node/edge apps (no dependencies)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  }
+}
