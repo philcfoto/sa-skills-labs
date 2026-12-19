@@ -26,6 +26,9 @@ Each week has four parts:
 ## Bonus track: adtech platforms (skills 18)
 Slot in after week 3 if you're applying to adtech, retail media or agency-side SA roles. **Read** [18 · Adtech Platforms](skills/18-adtech-platforms.md); **build/extend** [`labs/adtech`](labs/adtech) (run the six modules, then add a Postman folder against the TikTok Events API and Amazon Ads sandboxes); **say** a 3-minute walkthrough of "one purchase, three platforms" (A5) and "why AMC returned nothing" (A4); **recall** the 90 adtech flashcards.
 
+## Bonus track: Postman expert (skills 19)
+A 10-day sprint you can run in parallel with weeks 1–3. **Read** [19 · Postman](skills/19-postman.md); **build** [`labs/postman-expert`](labs/postman-expert) (contract-first collection, CI, governance, Postman API publishing to a public workspace); **say** a 5-minute "spec → collection → break it → CI catches it" walkthrough; **recall** the 20 Postman flashcards; claim the free Postman API Fundamentals Student Expert badge.
+
 ## Light-touch / legacy (read the Q&A only)
 Maxymiser, Qubit Opentag, Joomla, QlikView (know the Qlik Sense path), HCL Commerce, Insightly, SugarCRM, Creatio, Opsgenie, Chartbeat, Conviva, Treasure Data, Optimove, Sprinklr/Brandwatch/Meltwater.
 

@@ -65,8 +65,14 @@ QUOTES = {"VOD.L": 71.42, "BARC.L": 298.1, "HSBA.L": 912.4, "TSCO.L": 412.6, "AZ
           "AAPL": 241.3, "MSFT": 512.8, "ADBE": 402.15, "CRM": 288.9, "SHOP": 121.7}
 FX_FROM_GBP = {"GBP": 1.0, "USD": 1.27, "EUR": 1.18, "JPY": 192.4, "CHF": 1.12, "AUD": 1.93}
 
-app = FastAPI(title="ESP Lab mock API", version="1.0.0",
+app = FastAPI(title="ESP Lab mock API", version="1.1.0",
               description="Local mock for SA labs. Synthetic data only.")
+
+# v2: OAuth 2.0, problem+json, ETags, merge-patch, async jobs (Postman expert lab)
+from labs.shared.mock_api.v2 import Problem, problem_response, router as v2_router  # noqa: E402
+
+app.include_router(v2_router)
+app.add_exception_handler(Problem, problem_response)
 
 # ----------------------------------------------------------------------------- auth + rate limit
 _hits: dict[str, deque] = defaultdict(deque)

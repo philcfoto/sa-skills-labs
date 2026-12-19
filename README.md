@@ -14,10 +14,10 @@ Built by **Phil Carpenter**, Solutions Architect (Adobe, Attentive, IBM Watson M
 | 🗺️ **[ARCHITECTURE.md](ARCHITECTURE.md)** | Reference architecture of a composable CX stack + 10 demo stories |
 | 📅 **[ROADMAP.md](ROADMAP.md)** | 12-week build plan, ordered by interview value |
 | 🔄 **[VENDOR-STATUS.md](VENDOR-STATUS.md)** | 2024–2026 rebrands, acquisitions and sunsets (Adobe CX Enterprise, Data 360, SitecoreAI…) |
-| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,585 Q&As** (146 vendors/topics × 10, 21 recommended additions × 5, plus the JSON and Adtech labs' top 10s) ready to import to Anki/Quizlet |
+| 🃏 **[qa-flashcards.csv](qa-flashcards.csv)** | **1,605 Q&As** (146 vendors/topics × 10, 21 recommended additions × 5, plus the JSON and Adtech labs' top 10s and the Postman expert top 20) ready to import to Anki/Quizlet |
 
-## Core skills labs: SQL · Python · JavaScript · APIs · JSON · Adtech
-The first four share one synthetic ESP dataset and a local mock API; the JSON lab covers the payload design underneath all of them, and the Adtech lab covers the programmatic and clean-room stack. All six run in CI. See **[labs/README.md](labs/README.md)**.
+## Core skills labs: SQL · Python · JavaScript · APIs · Postman expert · JSON · Adtech
+The first five share one synthetic ESP dataset and a local mock API; the JSON lab covers the payload design underneath all of them, and the Adtech lab covers the programmatic and clean-room stack. All seven run in CI. See **[labs/README.md](labs/README.md)**.
 
 | Track | Highlights | Checks |
 |---|---|---|
@@ -25,6 +25,7 @@ The first four share one synthetic ESP dataset and a local mock API; the JSON la
 | [Python](labs/python) | Resilient API client, PII hashing, **Meta CAPI + Google Ads** conversions, signed webhooks, pandas RFM, FX portfolio | 21 tests |
 | [JavaScript](labs/javascript) | GA4 data layer + validator, fetch client, Web Crypto hashing, Node webhook server, SPA page views | 7 tests |
 | [APIs](labs/apis) | Postman collection: pagination, rate limits, idempotency, webhooks, CAPI, Google Ads, Shopify, Stripe, market data | 25 Newman assertions |
+| [**Postman expert**](labs/postman-expert) | **New:** OpenAPI 3.1 contract → generated collection with a coverage gate; OAuth2 token cache + self-healing 401; ETags, If-Match, JSON Merge Patch; problem+json; async polling loop; data-driven CSV; Spectral governance; Newman + Postman CLI in CI; Postman API publishing | 187 Newman assertions + 16 tests |
 | [JSON](labs/json) | JSON Schema contracts + breaking-change check, money/ID/timestamp pitfalls, mapping, Merge Patch vs JSON Patch, NDJSON bulk, signatures, jq, DuckDB/SQL Server JSON; **top-10 SA Q&A** | 30 tests |
 | [Adtech](labs/adtech) | **New:** OpenRTB 2.6 + Prebid buckets + toy DSP, **UID2** encrypted token API, **CM360** Floodlight + offline conversions, **DV360** v4 line items, **Amazon Ads** v3 reports + **AMC** SQL with aggregation thresholds, **TikTok** Events API + dedupe, **LiveRamp**-style partner IDs + clean-room lift; **top-10 SA Q&A** | 34 tests |
 
@@ -60,8 +61,9 @@ The first four share one synthetic ESP dataset and a local mock API; the JSON la
 | 16 | [SEO & social](skills/16-seo-social.md) | Semrush, Ahrefs, Screaming Frog, Sprinklr, Brandwatch, Meltwater |
 | 17 | [**Recommended additions**](skills/17-recommended-additions.md) | TypeScript, GraphQL, Snowflake, dbt, Docker, Terraform, Kafka, OTel, Playwright, CMPs/TCF, clean rooms, retail media, CIAM, Stripe, edge, Contentsquare, Fivetran/RudderStack, Claude platform, cloud agent platforms, C4/Mermaid, cloud cert |
 | 18 | [**Adtech platforms (gap-fill)**](skills/18-adtech-platforms.md) | Programmatic foundations (OpenRTB, Prebid, sellers.json, TCF), The Trade Desk (Kokai, UID2/EUID), DV360, Campaign Manager 360, Amazon Ads, Amazon Marketing Cloud, TikTok Events API, LiveRamp |
+| 19 | [**Postman (expert track)**](skills/19-postman.md) | Postman 12 (Native Git, Collection v3, Postman CLI, Agent Mode, MCP), 10-day sprint, proof-of-expertise checklist, interoperability map, top-20 Q&A |
 
-*Core SQL, Python, JavaScript, API, JSON and adtech skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
+*Core SQL, Python, JavaScript, API, Postman, JSON and adtech skills have their own hands-on track in [`labs/`](labs/), so the skills guides don't repeat them.*
 
 ## Repo layout
 ```
@@ -69,8 +71,8 @@ The first four share one synthetic ESP dataset and a local mock API; the JSON la
 ├── ROADMAP.md           12-week plan
 ├── VENDOR-STATUS.md     rebrands / sunsets with sources
 ├── qa-flashcards.csv    all Q&As for spaced repetition
-├── skills/              18 category guides
-├── labs/                SQL · Python · JavaScript · APIs · JSON · Adtech (shared data + mock API)
+├── skills/              19 category guides
+├── labs/                SQL · Python · JavaScript · APIs · Postman expert · JSON · Adtech (shared data + mock API)
 ├── demos/               runnable demos (+ specs to build)
 ├── docs/                legacy migration playbooks
 ├── templates/           lab README template
