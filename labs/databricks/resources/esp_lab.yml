@@ -1,0 +1,49 @@
+# Job and pipeline for the lab. No cluster definitions: tasks and the pipeline run on serverless
+# compute, which is all Free Edition offers and the default recommendation elsewhere.
+resources:
+  jobs:
+    esp_lab_job:
+      name: esp-lab-medallion-and-model
+      max_concurrent_runs: 1
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: setup
+          notebook_task:
+            notebook_path: ../notebooks/00_setup
+        - task_key: medallion
+          depends_on: [{ task_key: setup }]
+          notebook_task:
+            notebook_path: ../notebooks/01_medallion
+        - task_key: delta_ops
+          depends_on: [{ task_key: medallion }]
+          notebook_task:
+            notebook_path: ../notebooks/02_delta_ops
+        - task_key: propensity_model
+          depends_on: [{ task_key: medallion }]
+          notebook_task:
+            notebook_path: ../notebooks/04_ml_propensity
+        - task_key: refresh_pipeline
+          depends_on: [{ task_key: setup }]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.esp_pipeline.id}
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: Europe/London
+        pause_status: PAUSED
+      email_notifications:
+        on_failure: []
+
+  pipelines:
+    esp_pipeline:
+      name: esp-declarative-pipeline
+      serverless: true
+      catalog: ${var.catalog}
+      schema: esp_pipeline
+      channel: CURRENT
+      configuration:
+        landing: /Volumes/${var.catalog}/esp_raw/landing
+      libraries:
+        - file:
+            path: ../pipelines/esp_pipeline.sql
